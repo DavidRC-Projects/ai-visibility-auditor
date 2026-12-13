@@ -32,7 +32,7 @@ import { getCheckoutSessionUrl } from "@/src/lib/stripe/session-url";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { customer } from "@/src/lib/brand/customer-theme";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },

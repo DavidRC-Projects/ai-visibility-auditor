@@ -7,7 +7,7 @@ import { ReportStatusTracker } from "@/src/components/report-status-tracker";
 import { customer } from "@/src/lib/brand/customer-theme";
 import { getReportByCheckoutSessionId } from "@/src/lib/reports/queries";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ session_id?: string }>;
