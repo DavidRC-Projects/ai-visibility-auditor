@@ -30,19 +30,19 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# local env files
-.env*.local
-.env
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
 
 # vercel
 .vercel
 
+# supabase CLI local cache
+supabase/.temp/
+
+# agent skills (reinstall from skills-lock.json)
+.agents/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# cache
-.cache
-.eslintcache
-.turbo
-.swc
