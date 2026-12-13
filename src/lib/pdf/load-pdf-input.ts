@@ -3,6 +3,7 @@ import "server-only";
 import type { ProviderBreakdown } from "@/src/lib/analysis/score-report";
 import { getReportEvidence } from "@/src/lib/reports/report-evidence";
 import { createAdminClient } from "@/src/lib/supabase/admin";
+import type { FixRecommendation, OpportunityFinding } from "@/src/lib/analysis/opportunities-types";
 import type { ReportPdfInput } from "./build-report-pdf";
 
 export async function loadReportPdfInput(
@@ -36,7 +37,7 @@ export async function loadReportPdfInput(
   const { data: results } = await admin
     .from("report_results")
     .select(
-      "visibility_score, mention_count, answer_count, highlights, recommendations, provider_breakdown",
+      "visibility_score, mention_count, answer_count, highlights, recommendations, provider_breakdown, opportunities, fix_recommendations",
     )
     .eq("report_id", reportId)
     .maybeSingle();
@@ -63,6 +64,9 @@ export async function loadReportPdfInput(
     answerCount: results.answer_count,
     highlights: results.highlights as string[],
     recommendations: results.recommendations as ReportPdfInput["recommendations"],
+    opportunities: (results.opportunities ?? []) as OpportunityFinding[],
+    fixRecommendations: (results.fix_recommendations ??
+      []) as FixRecommendation[],
     competitorNames: (competitors ?? []).map((c) => c.business_name),
     providerBreakdown: (results.provider_breakdown ??
       {}) as ProviderBreakdown,

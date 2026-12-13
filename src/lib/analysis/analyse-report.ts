@@ -5,6 +5,12 @@ import {
   buildReportAnalysis,
   type ReportAnalysisResult,
 } from "./score-report";
+import { buildOpportunityFindings } from "./build-opportunity-findings";
+import { buildFixRecommendations } from "./build-fix-recommendations";
+import {
+  loadCompetitorNamesForReport,
+  loadQueryAnswersForReport,
+} from "./load-query-answers";
 
 export async function analyseReport(
   reportId: string,
@@ -16,7 +22,7 @@ export async function analyseReport(
     .select(
       `
       id,
-      businesses ( name )
+      businesses ( name, industry, location, service_focus )
     `,
     )
     .eq("id", reportId)
@@ -96,6 +102,20 @@ export async function analyseReport(
     }[],
   });
 
+  const queryAnswers = await loadQueryAnswersForReport(reportId);
+  const competitorNames = await loadCompetitorNamesForReport(reportId);
+  const opportunities = buildOpportunityFindings({
+    businessName: business.name,
+    competitorNames,
+    answers: queryAnswers,
+  });
+  const fixRecommendations = buildFixRecommendations(opportunities, {
+    businessName: business.name,
+    industry: business.industry,
+    location: business.location,
+    serviceFocus: business.service_focus,
+  });
+
   const { error: upsertError } = await admin.from("report_results").upsert(
     {
       report_id: reportId,
@@ -105,6 +125,8 @@ export async function analyseReport(
       provider_breakdown: analysis.providerBreakdown,
       highlights: analysis.highlights,
       recommendations: analysis.recommendations,
+      opportunities,
+      fix_recommendations: fixRecommendations,
     },
     { onConflict: "report_id" },
   );

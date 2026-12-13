@@ -22,9 +22,9 @@ export async function createReportCheckoutSession(options: {
             currency: REPORT_CURRENCY,
             unit_amount: REPORT_PRICE_PENCE,
             product_data: {
-              name: "AI Search Visibility Report",
+              name: "AI Visibility Report",
               description:
-                "Controlled visibility test across search-grounded AI providers",
+                "Missed customer opportunities across ChatGPT, Gemini, and Perplexity with a personalised fix plan",
             },
           },
         },

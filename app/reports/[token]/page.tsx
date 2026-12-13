@@ -12,6 +12,9 @@ import { ReportCoverageNotice } from "@/src/components/report-coverage-notice";
 import { ReportEvidencePanel } from "@/src/components/report-evidence";
 import { getResearchModeLabel } from "@/src/lib/research/research-mode-label";
 import { ReportResultsPanel } from "@/src/components/report-results-panel";
+import { ReportMeasurementDisclaimer } from "@/src/components/report-measurement-disclaimer";
+import { ReportOpportunityFinderPanel } from "@/src/components/report-opportunity-finder";
+import { ReportFixPlanPanel } from "@/src/components/report-fix-plan";
 import { getReportEvidence } from "@/src/lib/reports/report-evidence";
 import { getReportResults } from "@/src/lib/reports/result-queries";
 import { getReportResearchStats } from "@/src/lib/reports/research-stats";
@@ -114,7 +117,7 @@ export default async function ReportStatusPage({ params }: PageProps) {
             Payment is required before we begin your report.
           </p>
           <AppButtonAnchor href={checkoutUrl} size="md" className="mt-3">
-            Pay £9.99 securely with Stripe
+            Pay £19.99 securely with Stripe
           </AppButtonAnchor>
         </div>
       )}
@@ -150,12 +153,26 @@ export default async function ReportStatusPage({ params }: PageProps) {
         providerRunsFailed={researchStats.providerRunsFailed}
       />
 
-      <ReportResultsPanel
-        status={report.status}
-        accessToken={token}
-        results={results}
-        statusEmailError={report.statusEmailError}
-      />
+      {results && report.status === "completed" && (
+        <>
+          <ReportMeasurementDisclaimer />
+          <ReportOpportunityFinderPanel opportunities={results.opportunities} />
+          <ReportFixPlanPanel fixRecommendations={results.fixRecommendations} />
+          <ReportResultsPanel
+            status={report.status}
+            accessToken={token}
+            results={results}
+          />
+        </>
+      )}
+
+      {report.status !== "completed" && (
+        <ReportResultsPanel
+          status={report.status}
+          accessToken={token}
+          results={results}
+        />
+      )}
 
       {results && evidence && (
         <ReportEvidencePanel

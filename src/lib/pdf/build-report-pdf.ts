@@ -1,6 +1,10 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 import type {
+  FixRecommendation,
+  OpportunityFinding,
+} from "@/src/lib/analysis/opportunities-types";
+import type {
   ProviderBreakdown,
   ReportRecommendation,
 } from "@/src/lib/analysis/score-report";
@@ -16,6 +20,8 @@ export type ReportPdfInput = {
   answerCount: number;
   highlights: string[];
   recommendations: ReportRecommendation[];
+  opportunities: OpportunityFinding[];
+  fixRecommendations: FixRecommendation[];
   competitorNames: string[];
   providerBreakdown: ProviderBreakdown;
   questions: string[];
@@ -146,6 +152,40 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
     color: INK_MUTED,
   });
   y -= 8;
+
+  drawLine(
+    "Findings reflect tested customer questions and providers—not verified lost sales.",
+    { size: 9, color: INK_MUTED },
+  );
+  y -= 6;
+
+  drawLine("Missed AI opportunities", { bold: true, size: 12 });
+  if (input.opportunities.length === 0) {
+    drawLine("No major visibility gaps were found in tested questions.", {
+      color: INK_MUTED,
+    });
+  } else {
+    for (const opp of input.opportunities.slice(0, 8)) {
+      drawLine(`${opp.questionText} (${opp.band.replace("_", " ")})`, {
+        bold: true,
+        size: 10,
+      });
+      drawLine(
+        `Your business: ${opp.businessMentions}/${opp.totalAnswers} answers · Competitors: ${opp.competitorAnswerCount}/${opp.totalAnswers}`,
+        { size: 9, color: INK_MUTED },
+      );
+      y -= 3;
+    }
+  }
+  y -= 6;
+
+  drawLine("Improvement actions", { bold: true, size: 12 });
+  for (const fix of input.fixRecommendations.slice(0, 6)) {
+    drawLine(`Priority ${fix.priority}: ${fix.title}`, { bold: true, size: 10 });
+    drawLine(fix.rationale, { size: 9, color: INK_MUTED });
+    y -= 3;
+  }
+  y -= 6;
 
   drawLine("Key findings", { bold: true, size: 12 });
   for (const line of input.highlights) {

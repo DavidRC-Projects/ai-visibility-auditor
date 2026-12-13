@@ -14,19 +14,19 @@ const STEPS = [
     n: "01",
     icon: "shop",
     title: "Submit your business",
-    body: "Same fields as today — we probe your URL safely before checkout.",
+    body: "Sign in, tell us about your business, and pay £19.99 for a one-off report.",
   },
   {
     n: "02",
     icon: "chart",
-    title: "We run the analysis",
-    body: "Crawl, competitors, and provider tests with live status updates.",
+    title: "We test AI answers",
+    body: "ChatGPT, Gemini, and Perplexity answer real customer-style questions in your market.",
   },
   {
     n: "03",
     icon: "doc",
-    title: "Meet your result card",
-    body: "Animated score reveal, evidence, shareable PDF.",
+    title: "See missed opportunities",
+    body: "Find where competitors get recommended instead of you—and what to fix next.",
   },
 ] as const;
 
@@ -60,13 +60,17 @@ export function MarketingHome({
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
           <div>
-            <h1 className="preview-hero-title text-5xl font-extrabold leading-[0.9] tracking-tight sm:text-7xl">
-              AI
+            <h1 className="preview-hero-title text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+              Is AI recommending
               <br />
               <span className="bg-gradient-to-r from-white from-20% to-[#c084fc] bg-clip-text text-transparent">
-                VISIBILITY
+                your competitors?
               </span>
             </h1>
+            <p className="mt-4 max-w-md text-sm text-white/70 sm:text-base">
+              Find where you&apos;re missing potential customers in ChatGPT, Gemini, and
+              Perplexity—and get a practical plan to improve. Not another SEO subscription.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <AppButtonLink href="#intake" size="lg">
                 Start your report
@@ -112,10 +116,11 @@ export function MarketingHome({
             <h2 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#1e1b4b] sm:text-5xl">
               Three steps to
               <br />
-              your score
+              find missed customers
             </h2>
             <p className="mt-3 text-sm text-[#64748b] sm:text-base">
-              Get your AI visibility score in just a few minutes.
+              AI Visibility Report · <strong>£19.99</strong> introductory one-off (planned
+              £29.99 after validation).
             </p>
             <ol className="mt-8 space-y-4">
               {STEPS.map((step) => (
@@ -178,50 +183,47 @@ export function MarketingHome({
       <section id="result" className="px-6 py-20">
         <div className="mx-auto max-w-2xl">
           <PreviewScrollReveal>
-            <p className={`${ohako.sectionLabel} text-[#ff6b35]`}>Completed report</p>
-            <h2 className={`${ohako.h2} mt-2`}>Robert Page Films</h2>
+            <p className={`${ohako.sectionLabel} text-[#ff6b35]`}>Sample report</p>
+            <h2 className={`${ohako.h2} mt-2`}>Northline Plumbing</h2>
           </PreviewScrollReveal>
 
           <PreviewScrollReveal delayMs={100}>
-            <div
-              className={`${ohako.resultCard} mt-10 overflow-visible border-2 border-[#0a0a0a]`}
-            >
-              <div className="grid bg-[#07091a] text-white sm:grid-cols-2">
-                <div className="relative flex items-center justify-center bg-[radial-gradient(circle_at_30%_40%,rgba(99,102,241,0.35),transparent_60%)] p-4">
-                  <VisibilityScene className="max-w-sm" />
-                </div>
-                <div className="flex flex-col justify-center p-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#c44dff]">
-                    Visibility · MID
-                  </p>
-                  <p className="mt-3 text-6xl font-bold text-white">
-                    <ScoreCountUp target={62} />
-                    <span className="text-2xl font-normal text-white/40">/100</span>
-                  </p>
-                  <p className="mt-2 text-sm text-white/65">
-                    Mentioned in 4 of 30 answers
-                  </p>
-                  <AppButtonLink href="#intake" size="sm" className="mt-6">
-                    Get your report
-                  </AppButtonLink>
-                </div>
+            <div className="mt-10 space-y-3">
+              <div className={`${ohako.card} border-l-4 border-red-400 bg-red-50/80`}>
+                <p className="text-[11px] font-bold uppercase text-red-800">Missing</p>
+                <p className="mt-1 font-bold text-[#0a0a0a]">Emergency plumber in Manchester</p>
+                <p className="mt-2 text-sm text-[#0a0a0a]/75">
+                  Competitors appeared in 2 of 3 provider answers tested. Your business
+                  appeared in 0.
+                </p>
               </div>
-            </div>
-          </PreviewScrollReveal>
-
-          <PreviewScrollReveal delayMs={200} className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className={`${ohako.card} border-l-4 border-l-[#c44dff]`}>
-              <p className="text-xs font-bold uppercase">Key findings</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#0a0a0a]/80">
-                <li>Low mention rate on discovery queries.</li>
-                <li>Competitors named more often.</li>
-              </ul>
-            </div>
-            <div className={`${ohako.card} border-l-4 border-l-[#ff6b35]`}>
-              <p className="text-xs font-bold uppercase">Providers</p>
-              <p className="mt-3 text-sm text-[#0a0a0a]/80">
-                OpenAI 2/10 · Gemini 1/10 · Perplexity 1/10
-              </p>
+              <div className={`${ohako.card} border-l-4 border-amber-400 bg-amber-50/80`}>
+                <p className="text-[11px] font-bold uppercase text-amber-900">Weak visibility</p>
+                <p className="mt-1 font-bold text-[#0a0a0a]">Boiler repair near Manchester</p>
+                <p className="mt-2 text-sm text-[#0a0a0a]/75">
+                  You appeared in 1 of 3 provider answers. Competitors appeared more often.
+                </p>
+              </div>
+              <div className={`${ohako.card} border-l-4 border-[#7c3aed] bg-[#f5f3ff]`}>
+                <p className="text-[11px] font-bold uppercase text-[#6d28d9]">Fix plan</p>
+                <p className="mt-1 font-bold text-[#0a0a0a]">Priority 1 — Emergency plumbing page</p>
+                <p className="mt-2 text-sm text-[#0a0a0a]/75">
+                  FAQs, structured data, and page outline tied to the missed query—not generic SEO
+                  advice.
+                </p>
+              </div>
+              <div className={`${ohako.resultCard} overflow-visible border-2 border-[#0a0a0a] p-5`}>
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
+                  Visibility score
+                </p>
+                <p className="mt-2 text-4xl font-bold text-[#1e1b4b]">
+                  <ScoreCountUp target={58} />
+                  <span className="text-lg font-normal text-[#94a3b8]">/100</span>
+                </p>
+                <AppButtonLink href="#intake" size="sm" className="mt-4">
+                  Get your £19.99 report
+                </AppButtonLink>
+              </div>
             </div>
           </PreviewScrollReveal>
         </div>

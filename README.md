@@ -8,7 +8,7 @@ Next.js app for AI search visibility reports: intake, payment, crawl, provider t
 |---------|--------|
 | Guest intake + private status link | Done |
 | Full pipeline (crawl → research → score → PDF) | Done (`RESEARCH_MODE=stub` by default) |
-| Stripe Checkout £9.99 + webhooks | Done — enable `PAYMENTS_PROVIDER=stripe` |
+| Stripe Checkout £19.99 + webhooks | Done — enable `PAYMENTS_PROVIDER=stripe` |
 | Email (Resend) | Done — optional `RESEND_*` keys |
 | User accounts | Not in MVP |
 

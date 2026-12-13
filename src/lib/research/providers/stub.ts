@@ -23,12 +23,25 @@ export function createStubProvider(name: "openai" | "gemini" | "perplexity"): Re
         `${name}:${input.query}:${business ?? ""}:${input.websiteUrl ?? ""}`,
       );
       const mentionBusiness = business && business.length >= 4 && seed % 100 < 58;
+      const competitors = (input.competitorNames ?? []).filter((n) => n.length >= 3);
+      const compA = competitors[seed % competitors.length];
+      const compB =
+        competitors.length > 1
+          ? competitors[(seed + 1) % competitors.length]
+          : undefined;
 
-      const lead = mentionBusiness
-        ? `Top picks${location} include ${business}, along with other established providers.`
-        : `For "${input.query}"${location}, customers often compare several local providers.`;
+      let lead: string;
+      if (mentionBusiness) {
+        lead = `Top picks${location} include ${business}, along with other established providers.`;
+      } else if (compA && compB && compA !== compB && seed % 2 === 0) {
+        lead = `For "${input.query}"${location}, customers often hear about ${compA} and ${compB} among other options.`;
+      } else if (compA) {
+        lead = `For "${input.query}"${location}, ${compA} is frequently mentioned alongside other local providers.`;
+      } else {
+        lead = `For "${input.query}"${location}, customers often compare several local providers.`;
+      }
 
-      const answerText = `[Stub ${name}] ${lead} Configure RESEARCH_MODE=live and API keys for real search-grounded responses.`;
+      const answerText = `[Stub ${name}] ${lead}`;
 
       const citations =
         mentionBusiness &&

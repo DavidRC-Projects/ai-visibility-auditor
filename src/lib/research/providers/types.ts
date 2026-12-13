@@ -8,6 +8,7 @@ export type ResearchProviderInput = {
   location?: string;
   businessName?: string;
   websiteUrl?: string;
+  competitorNames?: string[];
 };
 
 export type NormalizedCitation = {

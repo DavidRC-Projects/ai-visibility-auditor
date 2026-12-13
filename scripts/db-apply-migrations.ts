@@ -32,6 +32,10 @@ const SKIP_IF_TABLE_EXISTS: Record<string, string> = {
 const SKIP_IF_COLUMN_EXISTS: Record<string, { table: string; column: string }> =
   {
     "0006_report_retention.sql": { table: "reports", column: "expires_at" },
+    "0007_report_opportunities.sql": {
+      table: "report_results",
+      column: "opportunities",
+    },
   };
 
 async function columnExists(

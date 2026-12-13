@@ -52,6 +52,14 @@ export async function runProviderResearchForReport(
   const businessName = business?.name as string | undefined;
   const websiteUrl = business?.website_url as string | undefined;
 
+  const { data: competitorRows } = await admin
+    .from("competitors")
+    .select("business_name")
+    .eq("report_id", reportId)
+    .eq("removed_by_customer", false)
+    .order("display_order", { ascending: true });
+  const competitorNames = (competitorRows ?? []).map((r) => r.business_name as string);
+
   await admin.from("provider_runs").delete().eq("report_id", reportId);
 
   const providers = getRegisteredProviders();
@@ -87,6 +95,7 @@ export async function runProviderResearchForReport(
             location,
             businessName,
             websiteUrl,
+            competitorNames,
           }),
         );
 
