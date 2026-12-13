@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none" role="img" aria-label="">
+  <rect width="800" height="450" fill="#f6f1e8"/>
+  <ellipse cx="400" cy="380" rx="280" ry="28" fill="#e8dfd0"/>
+  <rect x="200" y="140" width="200" height="160" rx="8" fill="#fffaf2" stroke="#c45c3e" stroke-width="2"/>
+  <rect x="220" y="200" width="50" height="80" fill="#e8dfd0"/>
+  <rect x="290" y="170" width="90" height="60" rx="4" fill="#fff" stroke="#d4c9b8"/>
+  <rect x="300" y="245" width="70" height="8" rx="2" fill="#c45c3e" opacity=".4"/>
+  <circle cx="520" cy="200" r="72" fill="#fffaf2" stroke="#c45c3e" stroke-width="2"/>
+  <path d="M492 200h56M520 172v56" stroke="#c45c3e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M560 160c24 12 40 32 44 56" stroke="#c45c3e" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+  <circle cx="580" cy="148" r="6" fill="#c45c3e" opacity=".5"/>
+  <circle cx="595" cy="132" r="4" fill="#c45c3e" opacity=".35"/>
+  <path d="M340 120c20-24 52-36 84-32" stroke="#1c1917" stroke-width="2" stroke-linecap="round" opacity=".2"/>
+</svg>

@@ -1,4 +1,5 @@
 import { isResendConfigured } from "@/src/lib/email/resend";
+import { customer } from "@/src/lib/brand/customer-theme";
 
 export function ReportEmailNotice({
   customerEmail,
@@ -9,7 +10,7 @@ export function ReportEmailNotice({
 }) {
   if (statusEmailError) {
     return (
-      <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+      <p className={customer.cardSoft}>
         We could not email you ({statusEmailError}). This page is your private
         link — bookmark it.
       </p>
@@ -18,7 +19,7 @@ export function ReportEmailNotice({
 
   if (!isResendConfigured()) {
     return (
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+      <p className={customer.muted}>
         Email is not configured — bookmark this page; we will not send messages
         to {customerEmail}.
       </p>
@@ -26,8 +27,8 @@ export function ReportEmailNotice({
   }
 
   return (
-    <p className="text-sm text-zinc-600 dark:text-zinc-400">
-      We sent updates to <span className="font-medium">{customerEmail}</span>.
+    <p className="text-sm text-ink-muted">
+      We sent updates to <span className="font-semibold text-[#1e1b4b]">{customerEmail}</span>.
       Bookmark this page as well.
     </p>
   );

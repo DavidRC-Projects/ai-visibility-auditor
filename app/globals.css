@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f1e8;
+  --paper-card: #fffaf2;
+  --paper-line: #e0d6c8;
+  --ink: #1c1917;
+  --ink-muted: #5c534a;
+  --accent: #c45c3e;
+  --accent-soft: #f3e4de;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-paper-card: var(--paper-card);
+  --color-paper-line: var(--paper-line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --app-btn-accent: #9333ea;
+  --app-btn-accent-dark: #7c3aed;
+}
+
+.app-btn {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 0.3rem 0.3rem 0.3rem 1.15rem;
+  border: 2px solid var(--app-btn-accent);
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, var(--app-btn-accent) 0%, var(--app-btn-accent-dark) 100%);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgb(147 51 234 / 0.28);
+}
+
+.app-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: center;
+}
+
+.app-btn__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.55rem;
+  background: #0a0a0a;
+  color: var(--app-btn-accent);
+}
+
+.app-btn--sm {
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+}
+
+.app-btn--sm .app-btn__icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.app-btn--md {
+  min-height: 2.85rem;
+  font-size: 0.9375rem;
+}
+
+.app-btn--md .app-btn__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.app-btn--lg {
+  min-height: 3rem;
+  padding-left: 1.35rem;
+  font-size: 1rem;
+}
+
+.app-btn--lg .app-btn__icon {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.app-btn--full {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.app-btn:hover:not(:disabled) {
+  background: transparent;
+  color: var(--app-btn-accent);
+  box-shadow: none;
+}
+
+.app-btn:hover:not(:disabled) .app-btn__icon {
+  background: var(--app-btn-accent);
+  color: #0a0a0a;
+}
+
+.app-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.app-btn--secondary {
+  background: transparent;
+  color: var(--app-btn-accent);
+  box-shadow: none;
+}
+
+.app-btn--secondary .app-btn__icon {
+  background: var(--app-btn-accent);
+  color: #0a0a0a;
+}
+
+.app-btn--secondary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--app-btn-accent) 0%, var(--app-btn-accent-dark) 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(147 51 234 / 0.28);
+}
+
+.app-btn--secondary:hover:not(:disabled) .app-btn__icon {
+  background: #0a0a0a;
+  color: var(--app-btn-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-btn {
+    transition: none;
+  }
 }

@@ -1,21 +1,20 @@
 import { devSkipPaymentAction } from "@/app/actions/dev-skip-payment";
+import { AppButton } from "@/src/components/brand/app-button";
+import { customer } from "@/src/lib/brand/customer-theme";
 
 export function DevSkipPaymentButton({ accessToken }: { accessToken: string }) {
   return (
     <form
       action={devSkipPaymentAction.bind(null, accessToken)}
-      className="rounded-xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/40"
+      className={customer.cardSoft}
     >
-      <p className="text-sm text-sky-950 dark:text-sky-100">
+      <p className="text-sm text-[#1e1b4b]">
         Local development: Stripe is not configured. Use the button below to
         simulate a successful payment and start the report pipeline.
       </p>
-      <button
-        type="submit"
-        className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-sky-700 px-6 text-sm font-medium text-white hover:bg-sky-800"
-      >
+      <AppButton type="submit" size="md" className="mt-3">
         Start report (dev — no payment)
-      </button>
+      </AppButton>
     </form>
   );
 }

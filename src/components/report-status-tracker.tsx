@@ -4,24 +4,23 @@ import {
   customerStatusHeadline,
   type ReportStatus,
 } from "@/src/lib/reports/status";
+import { customer } from "@/src/lib/brand/customer-theme";
 
 export function ReportStatusTracker({ status }: { status: ReportStatus }) {
   const activeIndex = activeCustomerStepIndex(status);
   const headline = customerStatusHeadline(status);
 
   return (
-    <section className="w-full space-y-6">
+    <section className="w-full space-y-5">
       <div>
-        <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-          {headline}
-        </h2>
+        <h2 className={customer.h2}>{headline}</h2>
         {status === "retrying" && (
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className={`${customer.muted} mt-2`}>
             A temporary issue occurred. We are trying again automatically.
           </p>
         )}
         {status === "failed" && (
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className={`${customer.muted} mt-2`}>
             Your payment was not charged again. Contact support if you need help.
           </p>
         )}
@@ -47,32 +46,32 @@ export function ReportStatusTracker({ status }: { status: ReportStatus }) {
             state = "muted";
           }
 
+          const stepNum = String(index + 1).padStart(2, "0");
+
           return (
             <li
               key={step.id}
-              className={`flex items-center gap-3 rounded-lg border px-4 py-3 ${
+              className={`flex items-center gap-4 rounded-2xl p-4 transition-shadow ${
                 state === "active"
-                  ? "border-zinc-900 bg-zinc-50 dark:border-zinc-100 dark:bg-zinc-900"
+                  ? "bg-white shadow-[0_8px_30px_rgba(109,40,217,0.12)] ring-2 ring-[#7c3aed]/40"
                   : state === "complete"
-                    ? "border-zinc-200 dark:border-zinc-800"
-                    : "border-zinc-100 opacity-60 dark:border-zinc-900"
+                    ? "bg-white shadow-[0_8px_30px_rgba(109,40,217,0.06)]"
+                    : "bg-white/70 opacity-70"
               }`}
             >
               <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${
                   state === "complete"
-                    ? "bg-emerald-600 text-white"
+                    ? "border-[#7c3aed] bg-[#7c3aed] text-white"
                     : state === "active"
-                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                      : "bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+                      ? "border-[#7c3aed] text-[#6d28d9]"
+                      : "border-[#e2e8f0] text-[#94a3b8]"
                 }`}
                 aria-hidden
               >
-                {state === "complete" ? "✓" : index + 1}
+                {state === "complete" ? "✓" : stepNum}
               </span>
-              <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
-                {step.label}
-              </span>
+              <span className="text-sm font-semibold text-[#1e1b4b]">{step.label}</span>
             </li>
           );
         })}

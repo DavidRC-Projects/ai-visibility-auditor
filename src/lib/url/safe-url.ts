@@ -1,6 +1,7 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 
+import { CRAWLER_USER_AGENT } from "@/src/lib/crawler/user-agent";
 import { normalizeWebsiteHost, registrableDomain } from "./normalize";
 
 export type SafeUrlErrorCode =
@@ -236,7 +237,7 @@ export async function probeWebsiteUrl(
           redirect: "manual",
           signal,
           headers: {
-            "User-Agent": "AI-Visibility-Auditor/1.0 (+https://example.com)",
+            "User-Agent": CRAWLER_USER_AGENT,
             Accept: "text/html,application/xhtml+xml",
           },
         });

@@ -4,6 +4,7 @@ import type {
   ProviderBreakdown,
   ReportRecommendation,
 } from "@/src/lib/analysis/score-report";
+import { loadScoreBandPng } from "@/src/lib/brand/load-score-image";
 
 export type ReportPdfInput = {
   businessName: string;
@@ -24,20 +25,44 @@ export type ReportPdfInput = {
 const PAGE_WIDTH = 595;
 const PAGE_HEIGHT = 842;
 const MARGIN = 50;
+
+const PAPER = rgb(0.965, 0.945, 0.91);
+const INK = rgb(0.11, 0.098, 0.09);
+const INK_MUTED = rgb(0.36, 0.325, 0.29);
+const ACCENT = rgb(0.769, 0.361, 0.243);
+
+function paintPageBackground(
+  page: ReturnType<PDFDocument["addPage"]>,
+): void {
+  page.drawRectangle({
+    x: 0,
+    y: 0,
+    width: PAGE_WIDTH,
+    height: PAGE_HEIGHT,
+    color: PAPER,
+  });
+}
+
 export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
 
+  const scorePng = await loadScoreBandPng(input.visibilityScore);
+  const scoreImage = await pdf.embedPng(scorePng);
+  const scoreImageSize = 100;
+
   let page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  paintPageBackground(page);
   let y = PAGE_HEIGHT - MARGIN;
 
   const drawLine = (
     text: string,
-    opts?: { bold?: boolean; size?: number },
+    opts?: { bold?: boolean; size?: number; color?: ReturnType<typeof rgb> },
   ) => {
     const size = opts?.size ?? 11;
     const usedFont = opts?.bold ? fontBold : font;
+    const color = opts?.color ?? INK;
     const maxWidth = PAGE_WIDTH - MARGIN * 2;
     const words = text.split(/\s+/);
     let line = "";
@@ -47,7 +72,13 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
       const width = usedFont.widthOfTextAtSize(candidate, size);
       if (width > maxWidth && line) {
         ensureSpace(size + 4);
-        page.drawText(line, { x: MARGIN, y, size, font: usedFont, color: rgb(0.1, 0.1, 0.1) });
+        page.drawText(line, {
+          x: MARGIN,
+          y,
+          size,
+          font: usedFont,
+          color,
+        });
         y -= size + 4;
         line = word;
       } else {
@@ -56,7 +87,7 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
     }
     if (line) {
       ensureSpace(size + 4);
-      page.drawText(line, { x: MARGIN, y, size, font: usedFont, color: rgb(0.1, 0.1, 0.1) });
+      page.drawText(line, { x: MARGIN, y, size, font: usedFont, color });
       y -= size + 4;
     }
   };
@@ -64,31 +95,57 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
   function ensureSpace(needed: number) {
     if (y - needed < MARGIN) {
       page = pdf.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+      paintPageBackground(page);
       y = PAGE_HEIGHT - MARGIN;
     }
   }
 
-  drawLine("AI Search Visibility Report", { bold: true, size: 18 });
-  y -= 6;
-  drawLine(input.businessName, { bold: true, size: 14 });
-  drawLine(
-    `${input.industry} · ${input.location} · ${input.websiteUrl}`,
-    { size: 10 },
-  );
-  drawLine(
-    `Generated ${input.generatedAt.toISOString().slice(0, 10)}`,
-    { size: 9 },
-  );
-  y -= 8;
-
-  drawLine(`Visibility score: ${input.visibilityScore} / 100`, {
-    bold: true,
-    size: 13,
+  page.drawImage(scoreImage, {
+    x: MARGIN,
+    y: y - scoreImageSize,
+    width: scoreImageSize,
+    height: scoreImageSize,
   });
-  drawLine(
-    `Mentioned in ${input.mentionCount} of ${input.answerCount} provider answers across ChatGPT-style, Gemini, and Perplexity simulations.`,
+
+  const scoreTextX = MARGIN + scoreImageSize + 16;
+  page.drawText("Visibility score", {
+    x: scoreTextX,
+    y: y - 18,
+    size: 10,
+    font: fontBold,
+    color: ACCENT,
+  });
+  page.drawText(`${input.visibilityScore} / 100`, {
+    x: scoreTextX,
+    y: y - 48,
+    size: 28,
+    font: fontBold,
+    color: INK,
+  });
+  page.drawText(
+    `Mentioned in ${input.mentionCount} of ${input.answerCount} provider answers`,
+    {
+      x: scoreTextX,
+      y: y - 68,
+      size: 10,
+      font,
+      color: INK_MUTED,
+    },
   );
-  y -= 6;
+  y -= scoreImageSize + 20;
+
+  drawLine("AI Search Visibility Report", { bold: true, size: 16, color: INK });
+  y -= 4;
+  drawLine(input.businessName, { bold: true, size: 13 });
+  drawLine(`${input.industry} · ${input.location} · ${input.websiteUrl}`, {
+    size: 10,
+    color: INK_MUTED,
+  });
+  drawLine(`Generated ${input.generatedAt.toISOString().slice(0, 10)}`, {
+    size: 9,
+    color: INK_MUTED,
+  });
+  y -= 8;
 
   drawLine("Key findings", { bold: true, size: 12 });
   for (const line of input.highlights) {
@@ -128,13 +185,13 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
   drawLine("Recommendations", { bold: true, size: 12 });
   for (const rec of input.recommendations) {
     drawLine(`${rec.title} (${rec.priority})`, { bold: true });
-    drawLine(rec.detail);
+    drawLine(rec.detail, { color: INK_MUTED });
     y -= 4;
   }
 
   drawLine(
     "This report uses rule-based scoring on stored provider answers. Enable live provider APIs for production-grade grounding.",
-    { size: 9 },
+    { size: 9, color: INK_MUTED },
   );
 
   return pdf.save();

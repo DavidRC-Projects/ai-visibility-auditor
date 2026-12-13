@@ -7,6 +7,7 @@ import {
   type DnsLookupFn,
 } from "@/src/lib/url/safe-url";
 import { registrableDomain } from "@/src/lib/url/normalize";
+import { CRAWLER_USER_AGENT } from "./user-agent";
 import { normalizePageUrl } from "./normalize-url";
 
 export type FetchedPage = {
@@ -81,7 +82,7 @@ export async function fetchAndExtractPage(
           redirect: "manual",
           signal,
           headers: {
-            "User-Agent": "AI-Visibility-Auditor/1.0",
+            "User-Agent": CRAWLER_USER_AGENT,
             Accept: "text/html,application/xhtml+xml",
           },
         });

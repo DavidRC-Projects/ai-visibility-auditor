@@ -34,7 +34,7 @@ export function ReportStatusPoller({ status }: { status: ReportStatus }) {
   }
 
   return (
-    <p className="text-center text-xs text-zinc-500 dark:text-zinc-400">
+    <p className="text-center text-xs text-[#64748b]">
       This page refreshes every few seconds while your report is running.
     </p>
   );

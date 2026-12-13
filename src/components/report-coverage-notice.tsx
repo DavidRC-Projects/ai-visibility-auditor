@@ -1,3 +1,4 @@
+import { customer } from "@/src/lib/brand/customer-theme";
 import type { ReportCoverage } from "@/src/lib/reports/status";
 
 export function ReportCoverageNotice({
@@ -10,7 +11,7 @@ export function ReportCoverageNotice({
   }
 
   return (
-    <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+    <div className={customer.cardWarn}>
       Some provider tests did not complete. Scores reflect available answers
       only — check provider API keys and run again with live research enabled.
     </div>

@@ -21,6 +21,8 @@ import {
 } from "@/src/lib/payments/config";
 import { getReportByAccessToken } from "@/src/lib/reports/queries";
 import { getCheckoutSessionUrl } from "@/src/lib/stripe/session-url";
+import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
+import { customer } from "@/src/lib/brand/customer-theme";
 
 export const instant = false;
 
@@ -63,14 +65,10 @@ export default async function ReportStatusPage({ params }: PageProps) {
   }
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-lg flex-col gap-8 px-6 py-16">
-      <header className="space-y-2">
-        <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">
-          AI Search Visibility Report
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-          {report.businessName}
-        </h1>
+    <>
+      <header className="space-y-3">
+        <p className={customer.eyebrow}>Report status</p>
+        <h1 className={customer.h1}>{report.businessName}</h1>
         <ReportEmailNotice
           customerEmail={report.customerEmail}
           statusEmailError={report.statusEmailError}
@@ -82,37 +80,29 @@ export default async function ReportStatusPage({ params }: PageProps) {
       )}
 
       {report.status === "pending_payment" && checkoutUrl && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/40">
-          <p className="text-sm text-amber-900 dark:text-amber-100">
+        <div className={customer.cardSoft}>
+          <p className="text-sm">
             Payment is required before we begin your report.
           </p>
-          <a
-            href={checkoutUrl}
-            className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-          >
+          <AppButtonAnchor href={checkoutUrl} size="md" className="mt-3">
             Pay £9.99 securely with Stripe
-          </a>
+          </AppButtonAnchor>
         </div>
       )}
 
       {report.status === "cancelled" && (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900/50">
-          <p className="text-zinc-800 dark:text-zinc-200">
+        <div className={customer.card}>
+          <p className="text-sm text-[#1e1b4b]">
             Checkout expired before payment. No charge was made.
           </p>
-          <Link
-            href="/"
-            className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-zinc-900 px-6 text-sm font-medium text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900"
-          >
+          <AppButtonLink href="/design-preview#intake" size="md" className="mt-3">
             Submit again
-          </Link>
+          </AppButtonLink>
         </div>
       )}
 
       {report.status === "refunded" && (
-        <p className="rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300">
-          This report was refunded and is no longer active.
-        </p>
+        <p className={customer.cardSoft}>This report was refunded and is no longer active.</p>
       )}
 
       {report.status === "failed" && paymentsNone && (
@@ -147,15 +137,13 @@ export default async function ReportStatusPage({ params }: PageProps) {
 
       <ReportStatusPoller status={report.status} />
 
-      <p className="text-center text-xs text-zinc-500 dark:text-zinc-400">
-        Research: {researchModeLabel}
-      </p>
+      <p className={`${customer.muted} text-center text-xs`}>Research: {researchModeLabel}</p>
 
-      <p className="text-center text-sm text-zinc-500 dark:text-zinc-400">
-        <Link href="/" className="underline underline-offset-2">
+      <p className="text-center text-sm">
+        <Link href="/design-preview#intake" className={customer.link}>
           Submit another business
         </Link>
       </p>
-    </div>
+    </>
   );
 }
