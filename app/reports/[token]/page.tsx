@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { DevRetryReportButton } from "@/app/components/dev-retry-report-button";
 import { DevSkipPaymentButton } from "@/app/components/dev-skip-payment-button";
@@ -19,7 +19,12 @@ import {
   getPaymentsProvider,
   isStripePaymentsEnabled,
 } from "@/src/lib/payments/config";
-import { getReportByAccessToken } from "@/src/lib/reports/queries";
+import { getSessionUser } from "@/src/lib/auth/session";
+import { resolveReportAccess } from "@/src/lib/reports/resolve-report-access";
+import {
+  formatReportExpiry,
+  REPORT_RETENTION_DAYS,
+} from "@/src/lib/reports/retention";
 import { getCheckoutSessionUrl } from "@/src/lib/stripe/session-url";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { customer } from "@/src/lib/brand/customer-theme";
@@ -36,11 +41,31 @@ type PageProps = {
 
 export default async function ReportStatusPage({ params }: PageProps) {
   const { token } = await params;
-  const report = await getReportByAccessToken(token);
+  const user = await getSessionUser();
+  const access = await resolveReportAccess(token, user);
 
-  if (!report) {
+  if (!access.ok) {
+    if (access.reason === "login_required") {
+      redirect(`/login?next=${encodeURIComponent(`/reports/${token}`)}`);
+    }
+    if (access.reason === "expired") {
+      return (
+        <div className={customer.cardError}>
+          <h1 className="text-lg font-bold">Report expired</h1>
+          <p className="mt-2 text-sm">
+            Reports are removed after {REPORT_RETENTION_DAYS} days. Start a new report from the
+            homepage if you need a fresh analysis.
+          </p>
+          <AppButtonLink href="/#intake" size="md" className="mt-4">
+            Start a new report
+          </AppButtonLink>
+        </div>
+      );
+    }
     notFound();
   }
+
+  const report = access.report;
 
   const researchStats = await getReportResearchStats(report.id);
   const results =
@@ -73,6 +98,10 @@ export default async function ReportStatusPage({ params }: PageProps) {
           customerEmail={report.customerEmail}
           statusEmailError={report.statusEmailError}
         />
+        <p className={customer.muted}>
+          Available until {formatReportExpiry(report.expiresAt)}. Download the PDF anytime while
+          it is active.
+        </p>
       </header>
 
       {report.status === "pending_payment" && !stripeEnabled && (
@@ -95,7 +124,7 @@ export default async function ReportStatusPage({ params }: PageProps) {
           <p className="text-sm text-[#1e1b4b]">
             Checkout expired before payment. No charge was made.
           </p>
-          <AppButtonLink href="/design-preview#intake" size="md" className="mt-3">
+          <AppButtonLink href="/#intake" size="md" className="mt-3">
             Submit again
           </AppButtonLink>
         </div>
@@ -140,7 +169,7 @@ export default async function ReportStatusPage({ params }: PageProps) {
       <p className={`${customer.muted} text-center text-xs`}>Research: {researchModeLabel}</p>
 
       <p className="text-center text-sm">
-        <Link href="/design-preview#intake" className={customer.link}>
+        <Link href="/#intake" className={customer.link}>
           Submit another business
         </Link>
       </p>

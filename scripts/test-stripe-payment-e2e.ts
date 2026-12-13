@@ -7,6 +7,16 @@ import Stripe from "stripe";
 
 config({ path: ".env.local" });
 
+function requireScriptUserId(): string {
+  const id = process.env.SCRIPT_AUTH_USER_ID?.trim();
+  if (!id) {
+    throw new Error(
+      "Set SCRIPT_AUTH_USER_ID in .env.local to a Supabase auth user id (create one via signup).",
+    );
+  }
+  return id;
+}
+
 async function main() {
   const { getStripeSecretKey } = await import("../src/lib/stripe/secret-key.ts");
   const { createPendingReportWithCheckout } = await import(
@@ -30,6 +40,7 @@ async function main() {
     industry: "Plumbing",
     location: "London",
     customerEmail: `stripe-webhook-${Date.now()}@example.local`,
+    userId: requireScriptUserId(),
   });
 
   if (!created.ok) {

@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 import { AppButtonLink } from "@/src/components/brand/app-button";
+import { AuthNav } from "@/src/components/brand/auth-nav";
 
 export function CustomerSiteHeader() {
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between border-b border-white/10 bg-[#07091a]/90 px-4 py-3 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-50 flex items-center justify-between gap-4 border-b border-white/10 bg-[#07091a]/90 px-4 py-3 backdrop-blur sm:px-6">
       <div className="flex min-w-0 items-center gap-3 text-sm">
-        <Link href="/design-preview" className="flex items-center gap-2 font-semibold text-white">
+        <Link href="/" className="flex items-center gap-2 font-semibold text-white">
           <LogoMark />
           <span className="hidden sm:inline">AI Visibility Auditor</span>
         </Link>
@@ -18,9 +19,12 @@ export function CustomerSiteHeader() {
           AI visibility · report
         </span>
       </div>
-      <AppButtonLink href="/design-preview#intake" size="sm">
-        Start
-      </AppButtonLink>
+      <div className="flex shrink-0 items-center gap-3">
+        <AuthNav />
+        <AppButtonLink href="/#intake" size="sm">
+          Start
+        </AppButtonLink>
+      </div>
     </header>
   );
 }

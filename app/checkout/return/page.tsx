@@ -37,13 +37,13 @@ export default async function CheckoutReturnPage({ searchParams }: PageProps) {
         <h1 className={customer.h1}>{report.businessName}</h1>
         {report.status === "pending_payment" ? (
           <p className={customer.muted}>
-            We are confirming your payment. This page will update in a moment — you can
-            also use the private link we email you.
+            We are confirming your payment. This page will update in a moment — or open My
+            reports while signed in.
           </p>
         ) : (
           <p className={customer.muted}>
-            We have started work on your report. You can close this tab; we will email you
-            when the PDF is ready.
+            We have started work on your report. You can close this tab; open My reports when you
+            return to download the PDF.
           </p>
         )}
       </header>
@@ -56,7 +56,7 @@ export default async function CheckoutReturnPage({ searchParams }: PageProps) {
 
       {statusHref && (
         <div className={customer.card}>
-          <p className={customer.muted}>Bookmark your private status page:</p>
+          <p className={customer.muted}>Open your report status (sign-in required):</p>
           <AppButtonLink href={statusHref} size="md" className="mt-3">
             View report progress
           </AppButtonLink>
@@ -64,7 +64,7 @@ export default async function CheckoutReturnPage({ searchParams }: PageProps) {
       )}
 
       <p className="text-center text-sm">
-        <Link href="/design-preview" className={customer.link}>
+        <Link href="/" className={customer.link}>
           Back to home
         </Link>
       </p>

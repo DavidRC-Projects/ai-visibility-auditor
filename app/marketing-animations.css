@@ -1,0 +1,294 @@
+@keyframes scout-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+@keyframes scout-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: blur(28px);
+  }
+  50% {
+    opacity: 0.85;
+    filter: blur(36px);
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-100%) skewY(-4deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(220%) skewY(-4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-cta {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 107 53 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgb(255 107 53 / 0);
+  }
+}
+
+@keyframes scout-tilt {
+  0%,
+  100% {
+    transform: rotateY(-5deg);
+  }
+  50% {
+    transform: rotateY(5deg);
+  }
+}
+
+@keyframes scout-arm-wave {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes scout-arm-wave-right {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes scout-antenna-wiggle {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes scout-eye-shine {
+  0%,
+  100% {
+    transform: translateX(-6px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes scout-thruster {
+  0%,
+  100% {
+    transform: scaleY(0.85);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes scout-idle-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    letter-spacing: 0.08em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0;
+  }
+}
+
+@keyframes scene-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes scene-orbit {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-bar {
+  from {
+    transform: scaleY(0.82);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.preview-scene-float {
+  animation: scene-float 6s ease-in-out infinite;
+}
+
+.preview-scene-orbit {
+  animation: scene-orbit 4.5s ease-in-out infinite;
+}
+
+.preview-scene-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: scene-bar 2.4s ease-in-out infinite alternate;
+}
+
+.preview-scene-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.preview-scene-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.preview-scene-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.preview-scene-bar:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+.preview-scout-float {
+  animation: scout-float 5s ease-in-out infinite;
+}
+
+.preview-scout-glow {
+  animation: scout-glow 3.5s ease-in-out infinite;
+}
+
+.preview-scan-line {
+  animation: scan-sweep 4s ease-in-out infinite;
+}
+
+.preview-marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+.preview-cta-pulse {
+  animation: pulse-cta 2.8s ease infinite;
+}
+
+.preview-scout-tilt {
+  animation: scout-tilt 6s ease-in-out infinite;
+}
+
+.preview-scout-arm-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: scout-arm-wave 1.8s ease-in-out infinite;
+}
+
+.preview-scout-arm-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: scout-arm-wave-right 1.8s ease-in-out infinite;
+  animation-delay: 0.35s;
+}
+
+.preview-scout-antenna {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: scout-antenna-wiggle 2.2s ease-in-out infinite;
+}
+
+.preview-scout-eye-shine {
+  animation: scout-eye-shine 2.5s ease-in-out infinite;
+}
+
+.preview-scout-thruster {
+  animation: scout-thruster 1.2s ease-in-out infinite;
+}
+
+.preview-scout-breathe {
+  transform-origin: 120px 150px;
+  animation: scout-idle-breathe 3s ease-in-out infinite;
+}
+
+.preview-hero-title {
+  animation: hero-title-in 1s ease-out both;
+}
+
+.preview-step-visible {
+  animation: step-in 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-scene-float,
+  .preview-scene-orbit,
+  .preview-scene-bar,
+  .preview-scout-float,
+  .preview-scout-glow,
+  .preview-scan-line,
+  .preview-marquee-track,
+  .preview-cta-pulse,
+  .preview-scout-tilt,
+  .preview-scout-arm-left,
+  .preview-scout-arm-right,
+  .preview-scout-antenna,
+  .preview-scout-eye-shine,
+  .preview-scout-thruster,
+  .preview-scout-breathe,
+  .preview-hero-title,
+  .preview-step-visible {
+    animation: none !important;
+  }
+}

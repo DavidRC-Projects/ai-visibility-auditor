@@ -9,6 +9,7 @@ import {
   createPendingReportWithCheckout,
 } from "./create-pending-report";
 import { reuseOpenPendingCheckout } from "./reuse-checkout";
+import { getSessionUser } from "@/src/lib/auth/session";
 
 export type StartCheckoutResult =
   | { ok: true; statusToken: string; checkoutUrl?: string }
@@ -27,6 +28,26 @@ export async function startCheckout(
   }
 
   const data = parsed.data;
+
+  const sessionUser = await getSessionUser();
+  if (!sessionUser) {
+    return {
+      ok: false,
+      code: "auth_required",
+      message: "Sign in or create an account before starting a report.",
+    };
+  }
+
+  if (data.email.toLowerCase() !== sessionUser.email.toLowerCase()) {
+    return {
+      ok: false,
+      message: "Use the same email address as your account.",
+      fieldErrors: {
+        email: ["Must match your signed-in account email."],
+      },
+    };
+  }
+
   const probe = await probeWebsiteUrl(data.website);
 
   if (!probe.ok) {
@@ -67,6 +88,7 @@ export async function startCheckout(
   const reused = await reuseOpenPendingCheckout({
     customerEmail: data.email,
     websiteHost,
+    userId: sessionUser.id,
   });
   if (reused) {
     return {
@@ -83,6 +105,7 @@ export async function startCheckout(
     location: data.location,
     customerEmail: data.email,
     serviceFocus: data.serviceFocus,
+    userId: sessionUser.id,
   };
 
   try {

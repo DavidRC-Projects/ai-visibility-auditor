@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
-
 import { IntakeForm } from "@/app/components/intake-form";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
+import { CustomerSiteHeader } from "@/src/components/brand/customer-site-header";
 import { PreviewScrollReveal } from "@/src/components/brand/preview-scroll-reveal";
 import { ScoreCountUp } from "@/src/components/brand/score-count-up";
 import { VisibilityScene } from "@/src/components/brand/visibility-scene";
+import { customer } from "@/src/lib/brand/customer-theme";
 import { ohako } from "@/src/lib/brand/ohako-styles";
 
 const STEPS = [
@@ -39,39 +39,20 @@ const TICKER = [
   { label: "Actionable insights", icon: "bolt" },
 ] as const;
 
-export function DesignPreviewShell() {
+type Props = {
+  checkoutCancelled?: boolean;
+  devCheckout?: boolean;
+  accountEmail?: string;
+};
+
+export function MarketingHome({
+  checkoutCancelled,
+  devCheckout,
+  accountEmail,
+}: Props) {
   return (
     <div className="min-h-full bg-[#07091a] text-white">
-      <div className="bg-gradient-to-r from-[#312e81] via-[#6d28d9] to-[#2563eb] px-4 py-2 text-center text-[11px] font-medium text-white/90 sm:text-xs">
-        <span aria-hidden className="mr-2">
-          ✦
-        </span>
-        Design preview — search scene. Production homepage unchanged.{" "}
-        <Link href="/" className="font-semibold text-white underline">
-          Live site →
-        </Link>
-      </div>
-
-      <header className="sticky top-0 z-50 flex items-center justify-between border-b border-white/10 bg-[#07091a]/90 px-4 py-3 backdrop-blur sm:px-6">
-        <div className="flex min-w-0 items-center gap-3 text-sm">
-          <span className="flex items-center gap-2 font-semibold">
-            <LogoMark />
-            <span className="hidden sm:inline">AI Visibility Auditor</span>
-          </span>
-          <span className="hidden h-4 w-px bg-white/20 md:block" />
-          <span className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-wide text-white/70 md:flex">
-            <span className="rounded-full border border-[#c4b5fd]/70 px-2 py-0.5 text-[10px] text-[#ddd6fe]">
-              No. 01
-            </span>
-            AI visibility · report
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <AppButtonLink href="#intake" size="sm">
-            Start
-          </AppButtonLink>
-        </div>
-      </header>
+      <CustomerSiteHeader />
 
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -right-24 top-0 h-[520px] w-[520px] rounded-full bg-[#6d28d9]/35 blur-3xl" />
@@ -168,9 +149,28 @@ export function DesignPreviewShell() {
               Your details
             </h2>
             <p className="mt-2 text-sm text-[#64748b]">
-              Same checkout and report flow as the live site.
+              Sign in, submit your site, then track progress and download your PDF from My reports
+              (kept for 30 days).
             </p>
-            <IntakeForm variant="preview" />
+            {checkoutCancelled && (
+              <p className={`${customer.cardSoft} mt-4`} role="status">
+                Checkout was cancelled — no charge was made. You can submit again when you are
+                ready.
+              </p>
+            )}
+            {devCheckout && (
+              <p className={`${customer.cardSoft} mt-4`}>
+                Dev mode: no Stripe charge. After submit, use{" "}
+                <strong>Start report (dev)</strong> on your private status page.
+              </p>
+            )}
+            {!devCheckout && (
+              <p className={`${customer.muted} mt-4`}>
+                After secure payment you can close the browser — open My reports when you return.
+                Email is optional only if Resend is configured.
+              </p>
+            )}
+            <IntakeForm variant="preview" accountEmail={accountEmail} />
           </section>
         </div>
 
@@ -201,8 +201,8 @@ export function DesignPreviewShell() {
                   <p className="mt-2 text-sm text-white/65">
                     Mentioned in 4 of 30 answers
                   </p>
-                  <AppButtonLink href="#result" size="sm" className="mt-6">
-                    Download PDF
+                  <AppButtonLink href="#intake" size="sm" className="mt-6">
+                    Get your report
                   </AppButtonLink>
                 </div>
               </div>
@@ -229,11 +229,7 @@ export function DesignPreviewShell() {
       </div>
 
       <footer className="border-t border-white/10 bg-[#07091a] px-6 py-10 text-center text-xs text-white/45">
-        Inspired by{" "}
-        <a href="https://ohako.stream/" className="text-[#c44dff] underline">
-          ohako.stream
-        </a>{" "}
-        . This direction can replace the live homepage and report pages.
+        AI Visibility Auditor — visibility reports for local and service businesses.
       </footer>
     </div>
   );
@@ -259,15 +255,6 @@ function StepGlyph({ name }: { name: (typeof STEPS)[number]["icon"] }) {
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
       <path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
       <path d="M14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function LogoMark() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-      <path d="M4 16l4-5 3 3 5-7 4 5" fill="none" stroke="#c084fc" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M4 19h16" stroke="#818cf8" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }

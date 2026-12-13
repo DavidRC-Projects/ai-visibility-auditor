@@ -8,6 +8,7 @@ import { persistReportAccessToken } from "@/src/lib/reports/store-token";
 import { createAdminClient } from "@/src/lib/supabase/admin";
 import { normalizeWebsiteHost } from "@/src/lib/url/normalize";
 import { REPORT_CURRENCY, REPORT_PRICE_PENCE } from "@/src/lib/payments/constants";
+import { reportExpiresAt } from "@/src/lib/reports/retention";
 
 export type CreatePendingReportInput = {
   businessName: string;
@@ -16,6 +17,7 @@ export type CreatePendingReportInput = {
   location: string;
   customerEmail: string;
   serviceFocus?: string;
+  userId: string;
 };
 
 export type CreatedPendingReport = {
@@ -34,6 +36,7 @@ export async function createPendingReportCore(
 
   const accessToken = generateReportAccessToken();
   const accessTokenHash = hashReportAccessToken(accessToken);
+  const expiresAt = reportExpiresAt().toISOString();
 
   const { data: business, error: businessError } = await admin
     .from("businesses")
@@ -45,6 +48,7 @@ export async function createPendingReportCore(
       location: input.location,
       service_focus: input.serviceFocus ?? null,
       customer_email: customerEmail,
+      user_id: input.userId,
     })
     .select("id")
     .single();
@@ -58,8 +62,10 @@ export async function createPendingReportCore(
     .insert({
       business_id: business.id,
       customer_email: customerEmail,
+      user_id: input.userId,
       status: "pending_payment",
       access_token_hash: accessTokenHash,
+      expires_at: expiresAt,
       ...(linkStripeSessionOnReport
         ? { stripe_checkout_session_id: paymentSessionId }
         : {}),
@@ -73,6 +79,7 @@ export async function createPendingReportCore(
 
   const { error: paymentError } = await admin.from("payments").insert({
     report_id: report.id,
+    user_id: input.userId,
     amount_pence: REPORT_PRICE_PENCE,
     currency: REPORT_CURRENCY,
     stripe_checkout_session_id: paymentSessionId,

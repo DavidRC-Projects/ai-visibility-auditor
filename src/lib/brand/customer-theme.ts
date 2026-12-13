@@ -1,4 +1,4 @@
-/** Visual tokens aligned with the design-preview / customer homepage. */
+/** Visual tokens for the marketing homepage and report surfaces. */
 export const customer = {
   eyebrow:
     "inline-flex rounded-full bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]",

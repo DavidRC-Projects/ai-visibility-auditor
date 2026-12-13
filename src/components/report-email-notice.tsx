@@ -8,28 +8,28 @@ export function ReportEmailNotice({
   customerEmail: string;
   statusEmailError: string | null;
 }) {
-  if (statusEmailError) {
+  if (statusEmailError && isResendConfigured()) {
     return (
       <p className={customer.cardSoft}>
-        We could not email you ({statusEmailError}). This page is your private
-        link — bookmark it.
+        Optional status email failed ({statusEmailError}). Use this page, My reports, or download
+        the PDF when ready.
       </p>
     );
   }
 
-  if (!isResendConfigured()) {
+  if (isResendConfigured()) {
     return (
       <p className={customer.muted}>
-        Email is not configured — bookmark this page; we will not send messages
-        to {customerEmail}.
+        We may send optional progress email to {customerEmail}. Your PDF and this page are the
+        source of truth.
       </p>
     );
   }
 
   return (
-    <p className="text-sm text-ink-muted">
-      We sent updates to <span className="font-semibold text-[#1e1b4b]">{customerEmail}</span>.
-      Bookmark this page as well.
+    <p className={customer.muted}>
+      Signed in as {customerEmail}. No email is sent — use My reports or download the PDF when your
+      report is ready.
     </p>
   );
 }

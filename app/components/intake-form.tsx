@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, type InputHTMLAttributes } from "react";
 
 import {
@@ -13,9 +14,10 @@ const initialState: StartCheckoutActionState = { ok: true };
 
 type Props = {
   variant?: "default" | "preview";
+  accountEmail?: string;
 };
 
-export function IntakeForm({ variant = "default" }: Props) {
+export function IntakeForm({ variant = "default", accountEmail }: Props) {
   const [state, formAction, pending] = useActionState(
     startCheckoutAction,
     initialState,
@@ -28,6 +30,18 @@ export function IntakeForm({ variant = "default" }: Props) {
       action={formAction}
       className={isPreview ? "mt-6 flex w-full flex-col gap-4" : "flex w-full flex-col gap-5"}
     >
+      {!accountEmail && (
+        <p className="rounded-xl border border-[#ddd6fe] bg-[#f5f3ff] px-4 py-3 text-sm text-[#1e1b4b]">
+          <Link href="/signup?next=%2F%23intake" className="font-semibold text-[#6d28d9] underline">
+            Create an account
+          </Link>{" "}
+          or{" "}
+          <Link href="/login?next=%2F%23intake" className="font-semibold text-[#6d28d9] underline">
+            sign in
+          </Link>{" "}
+          before continuing — your report stays in My reports for 30 days.
+        </p>
+      )}
       <Field
         variant={variant}
         icon="case"
@@ -72,6 +86,8 @@ export function IntakeForm({ variant = "default" }: Props) {
         name="email"
         type="email"
         placeholder={isPreview ? "you@yourbusiness.com" : undefined}
+        defaultValue={accountEmail}
+        readOnly={Boolean(accountEmail)}
         required
         errors={state.fieldErrors?.email}
       />
@@ -108,6 +124,14 @@ export function IntakeForm({ variant = "default" }: Props) {
       {state.message && !state.ok && state.code !== "domain_mismatch" && (
         <p className={isPreview ? "text-sm text-[#b91c1c]" : brand.error} role="alert">
           {state.message}
+          {state.code === "auth_required" ? (
+            <>
+              {" "}
+              <Link href="/login?next=%2F%23intake" className="font-semibold underline">
+                Sign in
+              </Link>
+            </>
+          ) : null}
         </p>
       )}
 

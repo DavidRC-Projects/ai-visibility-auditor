@@ -2,17 +2,29 @@ import { NextResponse } from "next/server";
 
 import { buildReportPdf } from "@/src/lib/pdf/build-report-pdf";
 import { loadReportPdfInput } from "@/src/lib/pdf/load-pdf-input";
-import { getReportByAccessToken } from "@/src/lib/reports/queries";
+import { getSessionUser } from "@/src/lib/auth/session";
+import { resolveReportAccess } from "@/src/lib/reports/resolve-report-access";
 
 type RouteContext = { params: Promise<{ token: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
   const { token } = await context.params;
-  const report = await getReportByAccessToken(token);
+  const user = await getSessionUser();
+  const access = await resolveReportAccess(token, user);
 
-  if (!report) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!access.ok) {
+    const status =
+      access.reason === "login_required"
+        ? 401
+        : access.reason === "forbidden"
+          ? 403
+          : access.reason === "expired"
+            ? 410
+            : 404;
+    return NextResponse.json({ error: "Not available" }, { status });
   }
+
+  const report = access.report;
 
   const input = await loadReportPdfInput(report.id);
   if (!input) {

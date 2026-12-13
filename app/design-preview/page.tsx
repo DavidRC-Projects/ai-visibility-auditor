@@ -1,5 +1,5 @@
-import { DesignPreviewShell } from "./preview-shell";
+import { redirect } from "next/navigation";
 
-export default function DesignPreviewPage() {
-  return <DesignPreviewShell />;
+export default function DesignPreviewRedirect() {
+  redirect("/");
 }

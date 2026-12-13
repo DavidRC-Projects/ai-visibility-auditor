@@ -12,7 +12,7 @@ export function CustomerAppLayout({ children }: { children: ReactNode }) {
         </div>
       </main>
       <footer className="border-t border-white/10 bg-[#07091a] px-6 py-8 text-center text-xs text-white/45">
-        AI Visibility Auditor — private report link. Do not share publicly.
+        Reports are stored for 30 days, then deleted. Sign in to open My reports.
       </footer>
     </div>
   );

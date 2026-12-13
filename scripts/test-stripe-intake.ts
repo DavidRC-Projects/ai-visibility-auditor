@@ -6,6 +6,16 @@ import { config } from "dotenv";
 
 config({ path: ".env.local" });
 
+function requireScriptUserId(): string {
+  const id = process.env.SCRIPT_AUTH_USER_ID?.trim();
+  if (!id) {
+    throw new Error(
+      "Set SCRIPT_AUTH_USER_ID in .env.local to a Supabase auth user id (create one via signup).",
+    );
+  }
+  return id;
+}
+
 async function main() {
   const { createPendingReportWithCheckout } = await import(
     "../src/lib/intake/create-pending-report.ts"
@@ -18,6 +28,7 @@ async function main() {
     location: "London",
     customerEmail: `stripe-e2e-${Date.now()}@example.local`,
     serviceFocus: "Leaks",
+    userId: requireScriptUserId(),
   });
 
   if (!created.ok) {
