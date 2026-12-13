@@ -1,6 +1,8 @@
 "use client";
 
-import { IntakeForm } from "@/app/components/intake-form";
+import { useEffect, useState } from "react";
+
+import { IntakeFormWithAccount } from "@/app/components/intake-form";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { CustomerSiteHeader } from "@/src/components/brand/customer-site-header";
 import { PreviewScrollReveal } from "@/src/components/brand/preview-scroll-reveal";
@@ -40,16 +42,17 @@ const TICKER = [
 ] as const;
 
 type Props = {
-  checkoutCancelled?: boolean;
   devCheckout?: boolean;
-  accountEmail?: string;
 };
 
-export function MarketingHome({
-  checkoutCancelled,
-  devCheckout,
-  accountEmail,
-}: Props) {
+export function MarketingHome({ devCheckout }: Props) {
+  const [checkoutCancelled, setCheckoutCancelled] = useState(false);
+
+  useEffect(() => {
+    const cancelled = new URLSearchParams(window.location.search).get("cancelled");
+    setCheckoutCancelled(cancelled === "1");
+  }, []);
+
   return (
     <div className="min-h-full bg-[#07091a] text-white">
       <CustomerSiteHeader />
@@ -175,7 +178,7 @@ export function MarketingHome({
                 Email is optional only if Resend is configured.
               </p>
             )}
-            <IntakeForm variant="preview" accountEmail={accountEmail} />
+            <IntakeFormWithAccount variant="preview" />
           </section>
         </div>
 

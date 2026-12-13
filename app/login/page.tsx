@@ -5,7 +5,7 @@ import { AuthForm } from "@/app/components/auth-form";
 import { CustomerAppLayout } from "@/src/components/brand/customer-app-layout";
 import { REPORT_RETENTION_DAYS } from "@/src/lib/reports/retention";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sign in · AI Visibility Auditor",

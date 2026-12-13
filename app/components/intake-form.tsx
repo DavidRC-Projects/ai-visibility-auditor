@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, type InputHTMLAttributes } from "react";
+import { useActionState, useEffect, useState, type InputHTMLAttributes } from "react";
+
+import { createClient } from "@/src/lib/supabase/client";
 
 import {
   startCheckoutAction,
@@ -16,6 +18,19 @@ type Props = {
   variant?: "default" | "preview";
   accountEmail?: string;
 };
+
+export function IntakeFormWithAccount(props: Omit<Props, "accountEmail">) {
+  const [accountEmail, setAccountEmail] = useState<string | undefined>();
+
+  useEffect(() => {
+    const supabase = createClient();
+    void supabase.auth.getUser().then(({ data }) => {
+      setAccountEmail(data.user?.email ?? undefined);
+    });
+  }, []);
+
+  return <IntakeForm {...props} accountEmail={accountEmail} />;
+}
 
 export function IntakeForm({ variant = "default", accountEmail }: Props) {
   const [state, formAction, pending] = useActionState(

@@ -15,7 +15,7 @@ import {
 import { createClient } from "@/src/lib/supabase/server";
 import type { ReportStatus } from "@/src/lib/reports/status";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Your reports · AI Visibility Auditor",

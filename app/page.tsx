@@ -1,23 +1,10 @@
-import { MarketingHome } from "@/src/components/brand/marketing-home";
-import { getSessionUser } from "@/src/lib/auth/session";
+import { HomeClient } from "@/app/home-client";
 import { getPaymentsProvider } from "@/src/lib/payments/config";
 
-export const instant = false;
+export const dynamic = "force-dynamic";
 
-type PageProps = {
-  searchParams: Promise<{ cancelled?: string }>;
-};
-
-export default async function Home({ searchParams }: PageProps) {
-  const params = await searchParams;
+export default function Home() {
   const devCheckout = getPaymentsProvider() === "none";
-  const user = await getSessionUser();
 
-  return (
-    <MarketingHome
-      checkoutCancelled={params.cancelled === "1"}
-      devCheckout={devCheckout}
-      accountEmail={user?.email}
-    />
-  );
+  return <HomeClient devCheckout={devCheckout} />;
 }
