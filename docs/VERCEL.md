@@ -37,6 +37,7 @@ Use [`.env.example`](../.env.example) as the checklist. Minimum for a working de
 | `COMPETITOR_DISCOVERY_MODE` | `profile` |
 | `RESEND_API_KEY` | Optional |
 | `RESEND_FROM_EMAIL` | Optional |
+| `CRON_SECRET` | Random secret; Vercel cron sends `Authorization: Bearer <CRON_SECRET>` to purge expired reports |
 
 Copy values from local `.env.local`. **Do not** commit secrets to git.
 

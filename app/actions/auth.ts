@@ -3,6 +3,11 @@
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/src/lib/supabase/server";
+import { getRequiredEnv } from "@/src/lib/supabase/env";
+
+function appOrigin(): string {
+  return getRequiredEnv("NEXT_PUBLIC_APP_URL").replace(/\/$/, "");
+}
 
 export type AuthActionState = {
   ok: boolean;
@@ -54,7 +59,12 @@ export async function signUpAction(
   }
 
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({ email, password });
+  const redirectTo = `${appOrigin()}/auth/callback?next=${encodeURIComponent(next)}`;
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: redirectTo },
+  });
 
   if (error) {
     return { ok: false, message: error.message };

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 type PageProps = {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; error?: string }>;
 };
 
 function safeNext(next: string | undefined): string {
@@ -26,9 +26,16 @@ function safeNext(next: string | undefined): string {
 export default async function LoginPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const next = safeNext(params.next);
+  const confirmationFailed = params.error === "confirmation";
 
   return (
     <CustomerAppLayout>
+      {confirmationFailed && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Email confirmation link expired or was invalid. Sign in after confirming, or sign up
+          again.
+        </p>
+      )}
       <AuthForm
         mode="sign-in"
         next={next}

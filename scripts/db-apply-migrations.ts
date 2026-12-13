@@ -29,6 +29,23 @@ const SKIP_IF_TABLE_EXISTS: Record<string, string> = {
   "0005_report_results.sql": "report_results",
 };
 
+const SKIP_IF_COLUMN_EXISTS: Record<string, { table: string; column: string }> =
+  {
+    "0006_report_retention.sql": { table: "reports", column: "expires_at" },
+  };
+
+async function columnExists(
+  client: pg.Client,
+  table: string,
+  column: string,
+): Promise<boolean> {
+  const result = await client.query(
+    `select 1 from information_schema.columns where table_schema = 'public' and table_name = $1 and column_name = $2`,
+    [table, column],
+  );
+  return (result.rowCount ?? 0) > 0;
+}
+
 async function tableExists(
   client: pg.Client,
   table: string,
@@ -57,6 +74,17 @@ async function main() {
     const marker = SKIP_IF_TABLE_EXISTS[file];
     if (marker && (await tableExists(client, marker))) {
       console.log(`Skip ${file} (${marker} already exists)`);
+      continue;
+    }
+
+    const columnMarker = SKIP_IF_COLUMN_EXISTS[file];
+    if (
+      columnMarker &&
+      (await columnExists(client, columnMarker.table, columnMarker.column))
+    ) {
+      console.log(
+        `Skip ${file} (${columnMarker.table}.${columnMarker.column} already exists)`,
+      );
       continue;
     }
 
