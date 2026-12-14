@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { IntakeFormWithAccount } from "@/app/components/intake-form";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { CustomerSiteHeader } from "@/src/components/brand/customer-site-header";

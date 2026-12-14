@@ -1,8 +1,8 @@
-import { HomeClient } from "@/app/home-client";
+import { MarketingHome } from "@/src/components/brand/marketing-home";
 import { getPaymentsProvider } from "@/src/lib/payments/config";
 
 export default function Home() {
   const devCheckout = getPaymentsProvider() === "none";
 
-  return <HomeClient devCheckout={devCheckout} />;
+  return <MarketingHome devCheckout={devCheckout} />;
 }

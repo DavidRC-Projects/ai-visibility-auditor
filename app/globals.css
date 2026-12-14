@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Marketing + shared UI live under src/; webpack builds only scan downward from app/. */
+@source "../src/**/*.{js,ts,jsx,tsx,mdx}";
+
 :root {
   --paper: #f6f1e8;
   --paper-card: #fffaf2;
