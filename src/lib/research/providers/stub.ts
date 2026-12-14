@@ -12,7 +12,7 @@ function hashStubSeed(text: string): number {
   return hash;
 }
 
-export function createStubProvider(name: "openai" | "gemini" | "perplexity"): ResearchProvider {
+export function createStubProvider(name: "openai" | "gemini"): ResearchProvider {
   return {
     name,
     isConfigured: () => true,

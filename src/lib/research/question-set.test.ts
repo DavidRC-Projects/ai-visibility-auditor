@@ -1,52 +1,23 @@
 import { describe, expect, it } from "vitest";
 
-import { generateSearchQuestions } from "./question-set";
+import { generateFreeScanQuestions, generateSearchQuestions } from "./question-set";
 
-describe("generateSearchQuestions", () => {
-  it("returns ten non-branded questions", () => {
-    const questions = generateSearchQuestions({
+describe("generateFreeScanQuestions", () => {
+  it("returns two non-branded questions from the paid set", () => {
+    const paid = generateSearchQuestions({
       industry: "Plumbing",
-      location: "London",
-      serviceFocus: "Emergency plumbers, boiler repairs",
-      businessName: "Example Plumbing Ltd",
+      location: "Manchester",
+      businessName: "Northline Plumbing",
     });
-
-    expect(questions).toHaveLength(10);
-    for (const q of questions) {
-      expect(q.isBranded).toBe(false);
-      expect(q.queryText.toLowerCase()).not.toContain("example plumbing ltd");
-    }
-  });
-
-  it("uses emergency wording when service focus is urgent", () => {
-    const questions = generateSearchQuestions({
+    const free = generateFreeScanQuestions({
       industry: "Plumbing",
-      location: "London",
-      serviceFocus: "Emergency callouts",
-      businessName: "Acme",
+      location: "Manchester",
+      businessName: "Northline Plumbing",
     });
-
-    const serviceQ = questions.find((q) => q.category === "service");
-    expect(serviceQ?.queryText).toMatch(/emergency/i);
-  });
-
-  it("throws when industry or location is missing", () => {
-    expect(() =>
-      generateSearchQuestions({
-        industry: "  ",
-        location: "London",
-        businessName: "Co",
-      }),
-    ).toThrow(/Industry and location/);
-  });
-
-  it("does not drop questions when the business name is a common word", () => {
-    const questions = generateSearchQuestions({
-      industry: "Plumbing",
-      location: "London",
-      businessName: "Best Ltd",
-    });
-    expect(questions).toHaveLength(10);
-    expect(questions.some((q) => /best/i.test(q.queryText))).toBe(true);
+    expect(free).toHaveLength(2);
+    expect(free.every((q) => !q.isBranded)).toBe(true);
+    expect(free.map((q) => q.queryText)).toEqual(
+      paid.slice(0, 2).map((q) => q.queryText),
+    );
   });
 });

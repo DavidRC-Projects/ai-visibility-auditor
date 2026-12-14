@@ -38,15 +38,19 @@ export function ReportResultsPanel({
             </div>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
-                AI visibility score
+                Opportunity summary
               </p>
-              <p className="text-4xl font-bold tabular-nums text-[#1e1b4b]">
-                {results.visibilityScore}
-                <span className="text-lg font-normal text-[#94a3b8]">/100</span>
+              <p className={`${customer.muted} mt-1 text-sm`}>
+                Mentioned in {results.mentionCount} of {results.answerCount} OpenAI and Gemini API
+                answers across all tested questions. See Opportunity Finder below for where
+                competitors appeared instead.
               </p>
-              <p className={`${customer.muted} mt-1`}>
-                Mentioned in {results.mentionCount} of {results.answerCount} provider answers
-                across all tested questions.
+              <p className="mt-3 text-sm text-[#64748b]">
+                Composite score (secondary):{" "}
+                <span className="font-bold tabular-nums text-[#1e1b4b]">
+                  {results.visibilityScore}/100
+                </span>{" "}
+                — sample-size summary only, not a guarantee of future recommendations.
               </p>
             </div>
           </div>

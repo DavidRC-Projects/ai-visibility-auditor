@@ -2,7 +2,6 @@ import "server-only";
 
 import { createGeminiProvider } from "./gemini";
 import { createOpenAiProvider } from "./openai";
-import { createPerplexityProvider } from "./perplexity";
 import { createStubProvider } from "./stub";
 import {
   PROVIDER_NAMES,
@@ -36,8 +35,6 @@ function createLiveProvider(name: ProviderName): ResearchProvider {
       return createOpenAiProvider();
     case "gemini":
       return createGeminiProvider();
-    case "perplexity":
-      return createPerplexityProvider();
   }
 }
 

@@ -2,13 +2,13 @@
 
 ## Product goal
 
-Customers submit a business, pay for a report, and receive AI search visibility results (score, evidence, PDF) via a private link.
+Customers run a **free scan** (email + business details, no account), then optionally pay £19.99 for a full report with competitor opportunities, evidence, and PDF.
 
 ## MVP status (built)
 
-- Intake, Stripe Checkout, webhooks, status page, full pipeline, PDF, optional Resend email
+- Free scan API + results page, paid intake, accounts, Stripe Checkout, webhooks, full pipeline, PDF, optional Resend
+- Providers: OpenAI + Gemini APIs only (`src/lib/research/methodology.ts`)
 - Default: `RESEARCH_MODE=stub`, `PAYMENTS_PROVIDER` configurable
-- User accounts: not in v1
 
 ## Hosting decision (recommended)
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FreeScanForm } from "@/app/components/free-scan-form";
 import { IntakeFormWithAccount } from "@/app/components/intake-form";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { CustomerSiteHeader } from "@/src/components/brand/customer-site-header";
@@ -14,20 +15,20 @@ const STEPS = [
   {
     n: "01",
     icon: "shop",
-    title: "Submit your business",
-    body: "Sign in, tell us about your business, and pay £19.99 for a one-off report.",
+    title: "Run a free scan",
+    body: "Check crawlability and sample AI API answers — no account required.",
   },
   {
     n: "02",
     icon: "chart",
-    title: "We test AI answers",
-    body: "ChatGPT, Gemini, and Perplexity answer real customer-style questions in your market.",
+    title: "Upgrade for full analysis",
+    body: "Ten customer-style questions across OpenAI and Gemini with competitor and citation evidence.",
   },
   {
     n: "03",
     icon: "doc",
     title: "See missed opportunities",
-    body: "Find where competitors get recommended instead of you—and what to fix next.",
+    body: "Paid report shows where competitors appear instead of you—and a prioritised fix plan.",
   },
 ] as const;
 
@@ -40,16 +41,26 @@ const TICKER = [
   { label: "Actionable insights", icon: "bolt" },
 ] as const;
 
-type Props = {
-  devCheckout?: boolean;
+export type IntakePrefill = {
+  businessName?: string;
+  website?: string;
 };
 
-export function MarketingHome({ devCheckout }: Props) {
+type Props = {
+  devCheckout?: boolean;
+  intakePrefill?: IntakePrefill;
+};
+
+export function MarketingHome({ devCheckout, intakePrefill }: Props) {
   const [checkoutCancelled, setCheckoutCancelled] = useState(false);
 
   useEffect(() => {
-    const cancelled = new URLSearchParams(window.location.search).get("cancelled");
+    const params = new URLSearchParams(window.location.search);
+    const cancelled = params.get("cancelled");
     setCheckoutCancelled(cancelled === "1");
+    if (params.get("upgrade") === "1") {
+      document.getElementById("intake")?.scrollIntoView({ behavior: "smooth" });
+    }
   }, []);
 
   return (
@@ -70,12 +81,15 @@ export function MarketingHome({ devCheckout }: Props) {
               </span>
             </h1>
             <p className="mt-4 max-w-md text-sm text-white/70 sm:text-base">
-              Find where you&apos;re missing potential customers in ChatGPT, Gemini, and
-              Perplexity—and get a practical plan to improve. Not another SEO subscription.
+              Find where you&apos;re missing potential customers in ChatGPT and Gemini API
+              tests—and get a practical plan to improve. Not another SEO subscription.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <AppButtonLink href="#intake" size="lg">
-                Start your report
+              <AppButtonLink href="#free-scan" size="lg">
+                Run free scan
+              </AppButtonLink>
+              <AppButtonLink href="#intake" size="lg" variant="secondary">
+                Full report £19.99
               </AppButtonLink>
               <AppButtonAnchor href="#result" size="lg" variant="secondary">
                 <FlaskIcon />
@@ -111,7 +125,7 @@ export function MarketingHome({ devCheckout }: Props) {
         </div>
 
         <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <section>
+          <section className="lg:col-span-1">
             <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
               How to play
             </p>
@@ -148,12 +162,30 @@ export function MarketingHome({ devCheckout }: Props) {
             </ol>
           </section>
 
-          <section id="intake" className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8">
-            <p className="inline-flex rounded-full bg-[#f5f3ff] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#6d28d9]">
-              Start your report
+          <div className="space-y-8">
+          <section
+            id="free-scan"
+            className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8"
+          >
+            <p className="inline-flex rounded-full bg-[#ecfdf5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857]">
+              Free scan
             </p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
-              Your details
+              Quick AI visibility check
+            </h2>
+            <p className="mt-2 text-sm text-[#64748b]">
+              Limited crawl plus two sample API questions. Evidence-based teaser — not the full
+              competitor report.
+            </p>
+            <FreeScanForm />
+          </section>
+
+          <section id="intake" className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8">
+            <p className="inline-flex rounded-full bg-[#f5f3ff] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#6d28d9]">
+              Full report — £19.99
+            </p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
+              Paid report details
             </h2>
             <p className="mt-2 text-sm text-[#64748b]">
               Sign in, submit your site, then track progress and download your PDF from My reports
@@ -177,8 +209,9 @@ export function MarketingHome({ devCheckout }: Props) {
                 Email is optional only if Resend is configured.
               </p>
             )}
-            <IntakeFormWithAccount variant="preview" />
+            <IntakeFormWithAccount variant="preview" prefill={intakePrefill} />
           </section>
+          </div>
         </div>
 
       {/* Report mock */}
@@ -195,7 +228,7 @@ export function MarketingHome({ devCheckout }: Props) {
                 <p className="text-[11px] font-bold uppercase text-red-800">Missing</p>
                 <p className="mt-1 font-bold text-[#0a0a0a]">Emergency plumber in Manchester</p>
                 <p className="mt-2 text-sm text-[#0a0a0a]/75">
-                  Competitors appeared in 2 of 3 provider answers tested. Your business
+                  Competitors appeared in both provider answers tested. Your business
                   appeared in 0.
                 </p>
               </div>
@@ -203,7 +236,7 @@ export function MarketingHome({ devCheckout }: Props) {
                 <p className="text-[11px] font-bold uppercase text-amber-900">Weak visibility</p>
                 <p className="mt-1 font-bold text-[#0a0a0a]">Boiler repair near Manchester</p>
                 <p className="mt-2 text-sm text-[#0a0a0a]/75">
-                  You appeared in 1 of 3 provider answers. Competitors appeared more often.
+                  You appeared in 1 of 2 provider answers. Competitors appeared more often.
                 </p>
               </div>
               <div className={`${ohako.card} border-l-4 border-[#7c3aed] bg-[#f5f3ff]`}>

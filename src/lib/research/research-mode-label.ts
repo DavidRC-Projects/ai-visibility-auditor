@@ -1,9 +1,9 @@
 import "server-only";
 
+import { shortMeasurementDisclaimer } from "./methodology";
 import { getResearchExecutionMode } from "./providers/registry";
 
 export function getResearchModeLabel(): string {
-  return getResearchExecutionMode() === "stub"
-    ? "Stub/simulated provider answers (no API cost)"
-    : "Live search-grounded provider APIs";
+  const live = getResearchExecutionMode() === "live";
+  return shortMeasurementDisclaimer(live);
 }

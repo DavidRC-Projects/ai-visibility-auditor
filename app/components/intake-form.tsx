@@ -14,9 +14,15 @@ import { brand } from "@/src/lib/brand/styles";
 
 const initialState: StartCheckoutActionState = { ok: true };
 
+type IntakePrefill = {
+  businessName?: string;
+  website?: string;
+};
+
 type Props = {
   variant?: "default" | "preview";
   accountEmail?: string;
+  prefill?: IntakePrefill;
 };
 
 export function IntakeFormWithAccount(props: Omit<Props, "accountEmail">) {
@@ -32,7 +38,7 @@ export function IntakeFormWithAccount(props: Omit<Props, "accountEmail">) {
   return <IntakeForm {...props} accountEmail={accountEmail} />;
 }
 
-export function IntakeForm({ variant = "default", accountEmail }: Props) {
+export function IntakeForm({ variant = "default", accountEmail, prefill }: Props) {
   const [state, formAction, pending] = useActionState(
     startCheckoutAction,
     initialState,
@@ -63,6 +69,7 @@ export function IntakeForm({ variant = "default", accountEmail }: Props) {
         label="Business name"
         name="businessName"
         placeholder={isPreview ? "e.g. Acme Ltd" : undefined}
+        defaultValue={prefill?.businessName}
         required
         errors={state.fieldErrors?.businessName}
       />
@@ -73,6 +80,7 @@ export function IntakeForm({ variant = "default", accountEmail }: Props) {
         name="website"
         type="url"
         placeholder={isPreview ? "https://www.yourbusiness.com" : "https://example.co.uk"}
+        defaultValue={prefill?.website}
         required
         errors={state.fieldErrors?.website}
       />

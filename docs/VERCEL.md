@@ -1,6 +1,6 @@
 # Deploy to Vercel
 
-Prerequisites: Supabase migrations `0001`–`0005` applied, domain optional.
+Prerequisites: Supabase migrations `0001`–`0008` applied (includes `0008_free_scans.sql` for the free scan funnel), domain optional.
 
 **Production (CLI-linked):** [https://ai-visibility-auditor-five.vercel.app](https://ai-visibility-auditor-five.vercel.app) — project `ai-visibility-auditor` on team `davidcarr1987-1138's projects`.
 

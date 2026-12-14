@@ -23,15 +23,7 @@ describe("buildOpportunityFindings", () => {
           questionText: "Emergency plumber in Manchester",
           category: "service",
           provider: "gemini",
-          answerText: "Rapid Flow Plumbing and Manchester Heat Ltd are options.",
-          citations: [],
-        },
-        {
-          searchQueryId: "q1",
-          questionText: "Emergency plumber in Manchester",
-          category: "service",
-          provider: "perplexity",
-          answerText: "Consider Rapid Flow Plumbing.",
+          answerText: "Rapid Flow Plumbing and Manchester Heat Ltd are options. Consider Rapid Flow Plumbing.",
           citations: [],
         },
       ],
@@ -40,7 +32,7 @@ describe("buildOpportunityFindings", () => {
     expect(findings).toHaveLength(1);
     expect(findings[0].band).toBe("missing");
     expect(findings[0].businessMentions).toBe(0);
-    expect(findings[0].competitorAnswerCount).toBe(3);
+    expect(findings[0].competitorAnswerCount).toBe(2);
   });
 
   it("classifies weak visibility when business appears but less than competitors", () => {
@@ -53,7 +45,7 @@ describe("buildOpportunityFindings", () => {
           questionText: "Boiler repair near Manchester",
           category: "service",
           provider: "openai",
-          answerText: "Northline Plumbing can help with boilers.",
+          answerText: "Northline Plumbing can help; Rapid Flow Plumbing is another option.",
           citations: [],
         },
         {
@@ -61,14 +53,6 @@ describe("buildOpportunityFindings", () => {
           questionText: "Boiler repair near Manchester",
           category: "service",
           provider: "gemini",
-          answerText: "Rapid Flow Plumbing is well known for boiler repair.",
-          citations: [],
-        },
-        {
-          searchQueryId: "q2",
-          questionText: "Boiler repair near Manchester",
-          category: "service",
-          provider: "perplexity",
           answerText: "Manchester Heat Ltd handles boiler repair.",
           citations: [],
         },
@@ -99,15 +83,7 @@ describe("buildOpportunityFindings", () => {
           questionText: "Reliable plumber Manchester",
           category: "recommendation",
           provider: "gemini",
-          answerText: "Many customers mention Northline Plumbing.",
-          citations: [],
-        },
-        {
-          searchQueryId: "q3",
-          questionText: "Reliable plumber Manchester",
-          category: "recommendation",
-          provider: "perplexity",
-          answerText: "Northline Plumbing has good reviews.",
+          answerText: "Many customers mention Northline Plumbing for reliable service.",
           citations: [],
         },
       ],

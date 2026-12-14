@@ -70,7 +70,7 @@ export function buildFixRecommendations(
         "FAQPage schema matching the on-page FAQ section",
       ],
       successMeasurement:
-        "Retest the same customer question across ChatGPT, Gemini, and Perplexity and compare mention rates for your business versus competitors.",
+        "Retest the same customer question across ChatGPT (OpenAI) and Gemini and compare mention rates for your business versus competitors.",
     };
   });
 }

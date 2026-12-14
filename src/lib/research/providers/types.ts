@@ -1,6 +1,6 @@
 export const RESEARCH_PROMPT_VERSION = "2026.03.1";
 
-export const PROVIDER_NAMES = ["openai", "gemini", "perplexity"] as const;
+export const PROVIDER_NAMES = ["openai", "gemini"] as const;
 export type ProviderName = (typeof PROVIDER_NAMES)[number];
 
 export type ResearchProviderInput = {

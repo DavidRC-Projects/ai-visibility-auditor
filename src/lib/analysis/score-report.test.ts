@@ -29,19 +29,14 @@ describe("buildReportAnalysis", () => {
         },
         {
           provider: "gemini",
-          answerText: "Several electricians serve the area.",
-          citationCount: 0,
-        },
-        {
-          provider: "perplexity",
-          answerText: "Bright Spark Electric appears in recent roundups.",
+          answerText: "Bright Spark Electric appears in several local roundups.",
           citationCount: 1,
         },
       ],
     });
 
     expect(result.mentionCount).toBe(2);
-    expect(result.answerCount).toBe(3);
+    expect(result.answerCount).toBe(2);
     expect(result.visibilityScore).toBeGreaterThan(0);
     expect(result.recommendations.length).toBeGreaterThan(0);
   });

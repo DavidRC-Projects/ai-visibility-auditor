@@ -134,3 +134,10 @@ export function generateSearchQuestions(
     displayOrder: index + 1,
   }));
 }
+
+/** First two high-intent questions for the free scan tier. */
+export function generateFreeScanQuestions(
+  input: QuestionGenerationInput,
+): DraftSearchQuery[] {
+  return generateSearchQuestions(input).slice(0, 2);
+}

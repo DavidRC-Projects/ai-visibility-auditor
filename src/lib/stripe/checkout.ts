@@ -24,7 +24,7 @@ export async function createReportCheckoutSession(options: {
             product_data: {
               name: "AI Visibility Report",
               description:
-                "Missed customer opportunities across ChatGPT, Gemini, and Perplexity with a personalised fix plan",
+                "Missed customer opportunities across ChatGPT (OpenAI) and Gemini with a personalised fix plan",
             },
           },
         },

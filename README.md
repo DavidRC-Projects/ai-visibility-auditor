@@ -1,21 +1,22 @@
 # AI Visibility Auditor
 
-Next.js app for AI search visibility reports: intake, payment, crawl, provider tests, score, and PDF.
+Next.js app for **free scan → paid AI visibility reports**: crawl, OpenAI + Gemini API tests, opportunity analysis, and PDF.
 
-## MVP status
+## Product status
 
 | Feature | Status |
 |---------|--------|
-| Guest intake + private status link | Done |
-| Full pipeline (crawl → research → score → PDF) | Done (`RESEARCH_MODE=stub` by default) |
-| Stripe Checkout £19.99 + webhooks | Done — enable `PAYMENTS_PROVIDER=stripe` |
-| Email (Resend) | Done — optional `RESEND_*` keys |
-| User accounts | Not in MVP |
+| Free scan (email + website, no account) | Done — `POST /api/free-scan`, `/scan/[token]` |
+| Paid report £19.99 | Done — sign-in, Stripe or dev skip |
+| Providers | OpenAI + Gemini only (see `src/lib/research/methodology.ts`) |
+| Full pipeline (crawl → research → opportunities → PDF) | Done (`RESEARCH_MODE=stub` by default) |
+| User accounts + My reports (30-day retention) | Done |
+| Email (Resend) | Optional `RESEND_*` keys |
 
 ## Local setup
 
 1. `npm install`
-2. Run migrations in Supabase SQL editor (in order): [`0001`](supabase/migrations/0001_intake.sql) → [`0005`](supabase/migrations/0005_report_results.sql) (skip any step whose tables already exist).
+2. Run migrations in Supabase SQL editor (in order): [`0001`](supabase/migrations/0001_intake.sql) → [`0008`](supabase/migrations/0008_free_scans.sql) (skip steps whose objects already exist).
 3. Copy `.env.example` → `.env.local` and set Supabase URL + keys.
 4. `npm run smoke` — checks env (start `npm run dev` for health check).
 5. `npm run dev` → [http://localhost:3000](http://localhost:3000)
@@ -62,7 +63,7 @@ Emails: intake link, payment received, report ready (+ PDF). Without Resend, cus
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Development server |
-| `npm test` | Unit tests (69+) |
+| `npm test` | Unit tests |
 | `npm run build` | Production build |
 | `npm run smoke` | Env + health pre-flight |
 | `npm run db:migrate` | Apply SQL migrations (needs `SUPABASE_DB_PASSWORD`) |
@@ -91,14 +92,13 @@ Prod check: `npm run smoke:prod -- https://your-app.vercel.app`
 
 ## Production checklist
 
-1. Migrations `0001`–`0005` on hosted Supabase  
+1. Migrations `0001`–`0008` on hosted Supabase  
 2. Vercel env vars + `NEXT_PUBLIC_APP_URL`  
-3. Stripe webhook on production URL  
+3. Stripe: set `STRIPE_SECRET_KEY` (or `Strip_Key`) + `PAYMENTS_PROVIDER=stripe` + webhook on production URL  
 4. Resend with verified domain (optional)  
-5. Optional: `RESEARCH_MODE=live`; Inngest if reports timeout on Vercel  
+5. Optional: `RESEARCH_MODE=live` with `OPENAI_API_KEY` and `GEMINI_API_KEY`; Inngest if jobs timeout on Vercel  
 
-## Later (billable / v2)
+## Later (not in scope yet)
 
-- Live AI research (`RESEARCH_MODE=live`, OpenAI/Gemini/Perplexity keys)
-- OpenAI competitor discovery (`COMPETITOR_DISCOVERY_MODE=openai`)
-- Customer accounts and report history
+- Google AI Overviews / Search Console measurement (separate from Gemini API)
+- Social visibility, monitoring subscriptions, implementation services
