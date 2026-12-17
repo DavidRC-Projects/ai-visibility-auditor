@@ -5,30 +5,30 @@ import { FreeScanForm } from "@/app/components/free-scan-form";
 import { IntakeFormWithAccount } from "@/app/components/intake-form";
 import { AppButtonAnchor, AppButtonLink } from "@/src/components/brand/app-button";
 import { CustomerSiteHeader } from "@/src/components/brand/customer-site-header";
-import { PreviewScrollReveal } from "@/src/components/brand/preview-scroll-reveal";
-import { ScoreCountUp } from "@/src/components/brand/score-count-up";
 import { VisibilityScene } from "@/src/components/brand/visibility-scene";
+import { MarketingTransparencyChapter } from "@/src/components/marketing/marketing-transparency-chapter";
+import { TransparencyPrivacySection } from "@/src/components/marketing/transparency-privacy-section";
 import { customer } from "@/src/lib/brand/customer-theme";
-import { ohako } from "@/src/lib/brand/ohako-styles";
+import { PRODUCT_NAME, PRODUCT_REPORT_LABEL, PRODUCT_TAGLINE } from "@/src/lib/brand/product";
 
 const STEPS = [
   {
     n: "01",
     icon: "shop",
     title: "Run a free scan",
-    body: "Check crawlability and sample AI API answers — no account required.",
+    body: "Lite crawl + two API questions — no account.",
   },
   {
     n: "02",
     icon: "chart",
     title: "Upgrade for full analysis",
-    body: "Ten customer-style questions across OpenAI and Gemini with competitor and citation evidence.",
+    body: "Ten questions with competitor evidence on the paid report.",
   },
   {
     n: "03",
     icon: "doc",
     title: "See missed opportunities",
-    body: "Paid report shows where competitors appear instead of you—and a prioritised fix plan.",
+    body: "Prioritised fix plan tied to the queries you missed.",
   },
 ] as const;
 
@@ -91,6 +91,14 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
               <AppButtonLink href="#intake" size="lg" variant="secondary" className="w-full sm:w-auto">
                 Full report £19.99
               </AppButtonLink>
+              <AppButtonLink
+                href="#how-it-works"
+                size="lg"
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
+                How it works
+              </AppButtonLink>
               <AppButtonAnchor
                 href="#result"
                 size="lg"
@@ -118,6 +126,8 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
         </div>
       </section>
 
+      <MarketingTransparencyChapter />
+
       <div className="relative overflow-hidden bg-gradient-to-br from-[#eef2ff] via-[#f5f3ff] to-[#e9d5ff] text-[#0f172a]">
         <div className="pointer-events-none absolute right-[42%] top-6 hidden h-40 w-56 opacity-80 lg:block" aria-hidden>
           <svg viewBox="0 0 220 120" className="h-full w-full">
@@ -132,7 +142,7 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="flex flex-col gap-10 lg:gap-14">
             <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
-              <section className="min-w-0">
+              <section id="how-to-play" className="min-w-0 scroll-mt-28">
                 <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
                   How to play
                 </p>
@@ -140,8 +150,11 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
                   Three steps to find missed customers
                 </h2>
                 <p className="mt-3 max-w-xl text-sm text-[#64748b] sm:text-base">
-                  AI Visibility Report · <strong>£19.99</strong> introductory one-off (planned
-                  £29.99 after validation).
+                  {PRODUCT_REPORT_LABEL} · <strong>£19.99</strong> introductory one-off (planned
+                  £29.99 after validation).{" "}
+                  <a href="#how-it-works" className="font-semibold text-[#6d28d9] underline-offset-2 hover:underline">
+                    See the full pipeline
+                  </a>
                 </p>
                 <ol className="mt-8 space-y-4">
                   {STEPS.map((step) => (
@@ -170,7 +183,7 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
 
               <section
                 id="free-scan"
-                className="min-w-0 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:sticky lg:top-24 lg:self-start"
+                className="min-w-0 scroll-mt-28 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:sticky lg:top-24 lg:self-start"
               >
                 <p className="inline-flex rounded-full bg-[#ecfdf5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857]">
                   Free scan
@@ -188,7 +201,7 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
 
             <section
               id="intake"
-              className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:max-w-5xl lg:p-10"
+              className="mx-auto w-full max-w-3xl scroll-mt-28 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:max-w-5xl lg:p-10"
             >
               <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-10 xl:gap-14">
                 <div className="min-w-0">
@@ -233,60 +246,27 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
             </section>
           </div>
         </div>
+      </div>
 
-      {/* Report mock */}
-      <section id="result" className="border-t border-[#c4b5fd]/30 px-4 py-16 sm:px-6 lg:py-20">
-        <div className="mx-auto max-w-3xl lg:max-w-4xl">
-          <PreviewScrollReveal>
-            <p className={`${ohako.sectionLabel} text-[#ff6b35]`}>Sample report</p>
-            <h2 className={`${ohako.h2} mt-2`}>Northline Plumbing</h2>
-          </PreviewScrollReveal>
-
-          <PreviewScrollReveal delayMs={100}>
-            <div className="mt-10 space-y-3">
-              <div className={`${ohako.card} border-l-4 border-red-400 bg-red-50/80`}>
-                <p className="text-[11px] font-bold uppercase text-red-800">Missing</p>
-                <p className="mt-1 font-bold text-[#0a0a0a]">Emergency plumber in Manchester</p>
-                <p className="mt-2 text-sm text-[#0a0a0a]/75">
-                  Competitors appeared in both provider answers tested. Your business
-                  appeared in 0.
-                </p>
-              </div>
-              <div className={`${ohako.card} border-l-4 border-amber-400 bg-amber-50/80`}>
-                <p className="text-[11px] font-bold uppercase text-amber-900">Weak visibility</p>
-                <p className="mt-1 font-bold text-[#0a0a0a]">Boiler repair near Manchester</p>
-                <p className="mt-2 text-sm text-[#0a0a0a]/75">
-                  You appeared in 1 of 2 provider answers. Competitors appeared more often.
-                </p>
-              </div>
-              <div className={`${ohako.card} border-l-4 border-[#7c3aed] bg-[#f5f3ff]`}>
-                <p className="text-[11px] font-bold uppercase text-[#6d28d9]">Fix plan</p>
-                <p className="mt-1 font-bold text-[#0a0a0a]">Priority 1 — Emergency plumbing page</p>
-                <p className="mt-2 text-sm text-[#0a0a0a]/75">
-                  FAQs, structured data, and page outline tied to the missed query—not generic SEO
-                  advice.
-                </p>
-              </div>
-              <div className={`${ohako.resultCard} overflow-visible border-2 border-[#0a0a0a] p-5`}>
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
-                  Visibility score
-                </p>
-                <p className="mt-2 text-4xl font-bold text-[#1e1b4b]">
-                  <ScoreCountUp target={58} />
-                  <span className="text-lg font-normal text-[#94a3b8]">/100</span>
-                </p>
-                <AppButtonLink href="#intake" size="sm" className="mt-4">
-                  Get your £19.99 report
-                </AppButtonLink>
-              </div>
-            </div>
-          </PreviewScrollReveal>
-        </div>
-      </section>
+      <div className="bg-gradient-to-br from-[#eef2ff] via-[#f5f3ff] to-[#e9d5ff] text-[#0f172a]">
+        <TransparencyPrivacySection />
       </div>
 
       <footer className="border-t border-white/10 bg-[#07091a] px-6 py-10 text-center text-xs text-white/45">
-        AI Visibility Auditor — visibility reports for local and service businesses.
+        <p>
+          {PRODUCT_NAME} — {PRODUCT_TAGLINE}
+        </p>
+        <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <a href="#about" className="hover:text-white/70">
+            About
+          </a>
+          <a href="#privacy" className="hover:text-white/70">
+            Privacy
+          </a>
+          <a href="#limitations" className="hover:text-white/70">
+            Snapshots disclaimer
+          </a>
+        </p>
       </footer>
     </div>
   );
