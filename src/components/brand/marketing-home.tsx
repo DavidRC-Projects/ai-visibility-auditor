@@ -84,14 +84,19 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
               Find where you&apos;re missing potential customers in ChatGPT and Gemini API
               tests—and get a practical plan to improve. Not another SEO subscription.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <AppButtonLink href="#free-scan" size="lg">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <AppButtonLink href="#free-scan" size="lg" className="w-full sm:w-auto">
                 Run free scan
               </AppButtonLink>
-              <AppButtonLink href="#intake" size="lg" variant="secondary">
+              <AppButtonLink href="#intake" size="lg" variant="secondary" className="w-full sm:w-auto">
                 Full report £19.99
               </AppButtonLink>
-              <AppButtonAnchor href="#result" size="lg" variant="secondary">
+              <AppButtonAnchor
+                href="#result"
+                size="lg"
+                variant="secondary"
+                className="w-full sm:w-auto"
+              >
                 <FlaskIcon />
                 See sample result
               </AppButtonAnchor>
@@ -124,99 +129,114 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
           </svg>
         </div>
 
-        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <section className="lg:col-span-1">
-            <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
-              How to play
-            </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-[#1e1b4b] sm:text-5xl">
-              Three steps to
-              <br />
-              find missed customers
-            </h2>
-            <p className="mt-3 text-sm text-[#64748b] sm:text-base">
-              AI Visibility Report · <strong>£19.99</strong> introductory one-off (planned
-              £29.99 after validation).
-            </p>
-            <ol className="mt-8 space-y-4">
-              {STEPS.map((step) => (
-                <li
-                  key={step.n}
-                  className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_8px_30px_rgba(109,40,217,0.08)]"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#7c3aed] text-sm font-bold text-[#6d28d9]">
-                    {step.n}
-                  </span>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f5f3ff] text-[#6d28d9]">
-                    <StepGlyph name={step.icon} />
-                  </span>
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wide text-[#7c3aed]">
-                      Step {step.n}
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+          <div className="flex flex-col gap-10 lg:gap-14">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-16">
+              <section className="min-w-0">
+                <p className="inline-flex rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6d28d9]">
+                  How to play
+                </p>
+                <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#1e1b4b] sm:text-4xl lg:text-[2.5rem] lg:leading-[1.1]">
+                  Three steps to find missed customers
+                </h2>
+                <p className="mt-3 max-w-xl text-sm text-[#64748b] sm:text-base">
+                  AI Visibility Report · <strong>£19.99</strong> introductory one-off (planned
+                  £29.99 after validation).
+                </p>
+                <ol className="mt-8 space-y-4">
+                  {STEPS.map((step) => (
+                    <li
+                      key={step.n}
+                      className="rounded-2xl bg-white p-5 shadow-[0_8px_30px_rgba(109,40,217,0.08)]"
+                    >
+                      <div className="flex items-start gap-4">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#7c3aed] text-sm font-bold text-[#6d28d9]">
+                          {step.n}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2.5">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f5f3ff] text-[#6d28d9]">
+                              <StepGlyph name={step.icon} />
+                            </span>
+                            <h3 className="font-bold text-[#1e1b4b]">{step.title}</h3>
+                          </div>
+                          <p className="mt-2 text-sm leading-relaxed text-[#64748b]">{step.body}</p>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section
+                id="free-scan"
+                className="min-w-0 rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:sticky lg:top-24 lg:self-start"
+              >
+                <p className="inline-flex rounded-full bg-[#ecfdf5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857]">
+                  Free scan
+                </p>
+                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1e1b4b] sm:text-3xl">
+                  Quick AI visibility check
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#64748b]">
+                  Limited crawl plus two sample API questions. Evidence-based teaser — not the full
+                  competitor report.
+                </p>
+                <FreeScanForm />
+              </section>
+            </div>
+
+            <section
+              id="intake"
+              className="mx-auto w-full max-w-3xl rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8 lg:max-w-5xl lg:p-10"
+            >
+              <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-10 xl:gap-14">
+                <div className="min-w-0">
+                  <p className="inline-flex rounded-full bg-[#f5f3ff] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#6d28d9]">
+                    Full report — £19.99
+                  </p>
+                  <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#1e1b4b] sm:text-3xl">
+                    Paid report details
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748b]">
+                    Sign in, submit your site, then track progress and download your PDF from My
+                    reports (kept for 30 days).
+                  </p>
+                  {checkoutCancelled && (
+                    <p className={`${customer.cardSoft} mt-4`} role="status">
+                      Checkout was cancelled — no charge was made. You can submit again when you are
+                      ready.
                     </p>
-                    <h3 className="font-bold text-[#1e1b4b]">{step.title}</h3>
-                    <p className="mt-0.5 text-sm text-[#64748b]">{step.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <div className="space-y-8">
-          <section
-            id="free-scan"
-            className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8"
-          >
-            <p className="inline-flex rounded-full bg-[#ecfdf5] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#047857]">
-              Free scan
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
-              Quick AI visibility check
-            </h2>
-            <p className="mt-2 text-sm text-[#64748b]">
-              Limited crawl plus two sample API questions. Evidence-based teaser — not the full
-              competitor report.
-            </p>
-            <FreeScanForm />
-          </section>
-
-          <section id="intake" className="rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(109,40,217,0.12)] sm:p-8">
-            <p className="inline-flex rounded-full bg-[#f5f3ff] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#6d28d9]">
-              Full report — £19.99
-            </p>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1e1b4b]">
-              Paid report details
-            </h2>
-            <p className="mt-2 text-sm text-[#64748b]">
-              Sign in, submit your site, then track progress and download your PDF from My reports
-              (kept for 30 days).
-            </p>
-            {checkoutCancelled && (
-              <p className={`${customer.cardSoft} mt-4`} role="status">
-                Checkout was cancelled — no charge was made. You can submit again when you are
-                ready.
-              </p>
-            )}
-            {devCheckout && (
-              <p className={`${customer.cardSoft} mt-4`}>
-                Dev mode: no Stripe charge. After submit, use{" "}
-                <strong>Start report (dev)</strong> on your private status page.
-              </p>
-            )}
-            {!devCheckout && (
-              <p className={`${customer.muted} mt-4`}>
-                After secure payment you can close the browser — open My reports when you return.
-                Email is optional only if Resend is configured.
-              </p>
-            )}
-            <IntakeFormWithAccount variant="preview" prefill={intakePrefill} />
-          </section>
+                  )}
+                  {devCheckout && (
+                    <p className={`${customer.cardSoft} mt-4`}>
+                      Dev mode: no Stripe charge. After submit, use{" "}
+                      <strong>Start report (dev)</strong> on your private status page.
+                    </p>
+                  )}
+                  {!devCheckout && (
+                    <p className={`${customer.muted} mt-4`}>
+                      After secure payment you can close the browser — open My reports when you
+                      return. Email is optional only if Resend is configured.
+                    </p>
+                  )}
+                  <ul className="mt-6 hidden space-y-2 text-sm text-[#64748b] lg:block">
+                    <li>10 customer-style questions across OpenAI and Gemini</li>
+                    <li>Competitor opportunity finder and fix plan</li>
+                    <li>Downloadable PDF while your report is active (30 days)</li>
+                  </ul>
+                </div>
+                <div className="mt-6 min-w-0 lg:mt-0">
+                  <IntakeFormWithAccount variant="preview" prefill={intakePrefill} />
+                </div>
+              </div>
+            </section>
           </div>
         </div>
 
       {/* Report mock */}
-      <section id="result" className="px-6 py-20">
-        <div className="mx-auto max-w-2xl">
+      <section id="result" className="border-t border-[#c4b5fd]/30 px-4 py-16 sm:px-6 lg:py-20">
+        <div className="mx-auto max-w-3xl lg:max-w-4xl">
           <PreviewScrollReveal>
             <p className={`${ohako.sectionLabel} text-[#ff6b35]`}>Sample report</p>
             <h2 className={`${ohako.h2} mt-2`}>Northline Plumbing</h2>
