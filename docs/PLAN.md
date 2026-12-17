@@ -1,14 +1,24 @@
-# AI Visibility Auditor — plan
+# Glassline — plan
+
+*(Repo: `ai-visibility-auditor`; customer brand: **Glassline**.)*
 
 ## Product goal
 
-Customers run a **free scan** (email + business details, no account), then optionally pay £19.99 for a full report with competitor opportunities, evidence, and PDF.
+Customers run a **free scan** (email + business details, no account), then optionally pay £19.99 for a full report with competitor opportunities, evidence, and PDF. Marketing emphasizes **GEO transparency** (methodology, limitations, privacy on the homepage).
 
 ## MVP status (built)
 
 - Free scan API + results page, paid intake, accounts, Stripe Checkout, webhooks, full pipeline, PDF, optional Resend
+- Homepage **transparency chapter** (About, pipeline, deliverables, methodology, sample report, limitations, privacy)
 - Providers: OpenAI + Gemini APIs only (`src/lib/research/methodology.ts`)
 - Default: `RESEARCH_MODE=stub`, `PAYMENTS_PROVIDER` configurable
+
+### Not wired yet (product backlog)
+
+- ~~`reports.free_scan_id` on checkout (upgrade path from free scan → paid)~~ **done**
+- Scheduled purge for expired `free_scans` rows (7-day `expires_at`; column exists in `0008`)
+- Standalone legal routes (Terms, etc.) — privacy/methodology live on homepage anchors only
+- Optional services teased in UI (improvement plan, monitoring) — not built
 
 ## Hosting decision (recommended)
 
@@ -78,3 +88,47 @@ Webhook route sets `maxDuration` (see `app/api/stripe/webhook/route.ts`) so inli
 ## Deploy docs
 
 - **[Vercel setup](./VERCEL.md)** — env table, Stripe webhook, smoke test
+- **[SEO and AI discovery](./SEO.md)** — sitemap, robots, `llms.txt`, Search Console
+
+**Production URL (current):** [https://ai-visibility-auditor-five.vercel.app](https://ai-visibility-auditor-five.vercel.app)
+
+---
+
+## SEO and visibility (Google + AI) — do after current dev pass
+
+Goal: make **Glassline** discoverable in Google Search and legible to AI crawlers/agents, without overclaiming rankings.
+
+### Implemented in code (deployed with SEO release; redeploy after local commits catch up)
+
+| Item | Location |
+|------|----------|
+| Homepage meta title/description, canonical, Open Graph, Twitter | `app/page.tsx`, `app/layout.tsx`, `src/lib/seo/seo-copy.ts` |
+| `robots.txt` (allow `/`, block private/token routes) | `app/robots.ts` |
+| `sitemap.xml` (homepage) | `app/sitemap.ts` |
+| JSON-LD: Organization, WebSite, Service, FAQPage | `src/lib/seo/json-ld.ts`, `src/components/seo/json-ld.tsx` |
+| `/llms.txt` + `rel="describedby"` in layout | `app/llms.txt/route.ts`, `src/lib/seo/llms-txt.ts` |
+| Optional GSC verification meta | `GOOGLE_SITE_VERIFICATION` in Vercel (see `.env.example`) |
+| Operator checklist | [docs/SEO.md](./SEO.md) |
+
+**Note:** `llms.txt` helps some AI workflows; **Google Search does not use it for rankings.** On-page transparency + structured data are the main honest signals.
+
+### Manual steps (you, in order)
+
+1. **Vercel env:** set `NEXT_PUBLIC_APP_URL` to the exact production origin → **redeploy** (canonical URLs and sitemap depend on this).
+3. **Deployment protection:** for real indexing, marketing site must be reachable by Googlebot (disable Vercel auth wall for public launch or allow crawlers per Vercel docs).
+4. **[Google Search Console](https://search.google.com/search-console):** verify property → submit `https://<domain>/sitemap.xml` → request indexing for `/`.
+5. **Optional:** [Bing Webmaster Tools](https://www.bing.com/webmasters) — import from GSC or verify separately.
+6. **Supabase:** confirm migration **`0008_free_scans.sql`** applied in production.
+7. **Live product truth:** set `RESEARCH_MODE=live` + OpenAI/Gemini keys when ready; Stripe env for real checkout (see [VERCEL.md](./VERCEL.md)).
+8. **Smoke test** on production: free scan + paid report path (`npm run smoke:prod` if configured).
+9. **Later SEO:** add `public/og-image.png` (1200×630) and wire `openGraph.images`; consider a `/guides/...` page for long-tail GEO queries.
+
+---
+
+## Suggested next engineering steps (after SEO deploy)
+
+1. ~~Wire **free scan → paid** (`reports.free_scan_id`, prefill + Stripe metadata).~~ **done**
+2. **Cron** to delete or anonymize expired `free_scans` past `expires_at`.
+3. **`RESEARCH_MODE=live`** on production with cost guardrails.
+4. **Stripe** production keys + webhook on production URL.
+5. Custom domain + update `NEXT_PUBLIC_APP_URL` and Stripe webhook again.

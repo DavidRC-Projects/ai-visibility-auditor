@@ -10,6 +10,9 @@ import { MarketingTransparencyChapter } from "@/src/components/marketing/marketi
 import { TransparencyPrivacySection } from "@/src/components/marketing/transparency-privacy-section";
 import { customer } from "@/src/lib/brand/customer-theme";
 import { PRODUCT_NAME, PRODUCT_REPORT_LABEL, PRODUCT_TAGLINE } from "@/src/lib/brand/product";
+import type { IntakePrefill } from "@/src/lib/intake/prefill";
+
+export type { IntakePrefill };
 
 const STEPS = [
   {
@@ -41,11 +44,6 @@ const TICKER = [
   { label: "Actionable insights", icon: "bolt" },
 ] as const;
 
-export type IntakePrefill = {
-  businessName?: string;
-  website?: string;
-};
-
 type Props = {
   devCheckout?: boolean;
   intakePrefill?: IntakePrefill;
@@ -64,7 +62,7 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
   }, []);
 
   return (
-    <div className="min-h-full bg-[#07091a] text-white">
+    <main id="main-content" className="min-h-full bg-[#07091a] text-white">
       <CustomerSiteHeader />
 
       <section className="relative overflow-hidden">
@@ -268,7 +266,7 @@ export function MarketingHome({ devCheckout, intakePrefill }: Props) {
           </a>
         </p>
       </footer>
-    </div>
+    </main>
   );
 }
 
