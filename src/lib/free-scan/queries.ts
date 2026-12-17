@@ -8,8 +8,7 @@ import {
 import type { FreeScanFormInput } from "./schema";
 import { normalizeWebsiteHost } from "@/src/lib/url/normalize";
 import type { FreeScanResults } from "./free-scan-results";
-
-const FREE_SCAN_TTL_DAYS = 7;
+import { FREE_SCAN_TTL_DAYS } from "./constants";
 
 export async function countRecentFreeScansByEmail(email: string): Promise<number> {
   const admin = createAdminClient();
