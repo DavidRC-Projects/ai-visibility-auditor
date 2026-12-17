@@ -48,12 +48,12 @@ export function allTransparencyCopyText(): string {
 
 export const aboutCopy = {
   label: "About",
-  headline: "Generative Engine Optimisation — without the mystery",
+  headline: "Generative Engine Optimisation, explained in plain English",
   lead:
-    "When customers ask AI assistants for a plumber, accountant, or dentist nearby, the answer is shaped by what those systems can find and trust about your business. GEO is the work of showing up in those generative answers—not chasing yesterday's ranking tricks.",
+    "When someone asks an AI assistant for a plumber, accountant, or dentist nearby, the answer depends on what those tools can find and trust about your business. GEO is about showing up in those answers. It is not the same as old school ranking hacks.",
   audience: [
-    "Built for local and service businesses that cannot spare weeks to reverse-engineer ChatGPT and Gemini.",
-    "We run controlled, repeatable API tests and turn the gaps into plain-English fixes you can ship on your site.",
+    "Made for local and service businesses who do not have time to decode ChatGPT and Gemini on their own.",
+    "We run the same kinds of questions a customer would ask, then turn what we learn into fixes you can put on your website.",
   ],
 } as const;
 

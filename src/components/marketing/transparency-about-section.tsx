@@ -4,6 +4,7 @@ import { PreviewScrollReveal } from "@/src/components/brand/preview-scroll-revea
 import { aboutCopy } from "@/src/lib/marketing/transparency";
 import { ohako } from "@/src/lib/brand/ohako-styles";
 
+import { GeoScoutSticker } from "./geo-scout-sticker";
 import { TransparencySectionShell } from "./transparency-section-shell";
 
 export function TransparencyAboutSection() {
@@ -29,26 +30,8 @@ export function TransparencyAboutSection() {
             ))}
           </PreviewScrollReveal>
         </div>
-        <PreviewScrollReveal delayMs={200} className="hidden justify-center lg:flex">
-          <div className="transparency-sticker-float relative rounded-3xl border-2 border-[#0a0a0a] bg-[#fef08a] p-6 shadow-[8px_8px_0_#0a0a0a]">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#0a0a0a]/70">
-              GEO scout
-            </p>
-            <p className="mt-2 text-xl font-extrabold text-[#1e1b4b]">Ask the machines.</p>
-            <p className="mt-2 text-sm text-[#475569]">Fix what they say.</p>
-            <svg viewBox="0 0 80 80" className="mt-4 h-20 w-20" aria-hidden>
-              <circle cx="40" cy="40" r="28" fill="#c4b5fd" opacity="0.5" />
-              <path
-                d="M28 48l8-16h16l8 16"
-                fill="none"
-                stroke="#6d28d9"
-                strokeWidth="3"
-                strokeLinejoin="round"
-              />
-              <circle cx="32" cy="36" r="3" fill="#0a0a0a" />
-              <circle cx="48" cy="36" r="3" fill="#0a0a0a" />
-            </svg>
-          </div>
+        <PreviewScrollReveal delayMs={200} className="flex justify-center lg:justify-end">
+          <GeoScoutSticker />
         </PreviewScrollReveal>
       </div>
     </TransparencySectionShell>
