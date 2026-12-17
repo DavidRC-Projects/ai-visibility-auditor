@@ -271,6 +271,44 @@
   animation: step-in 0.7s ease-out both;
 }
 
+@keyframes pipeline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes loot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.transparency-pipeline-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+
+.transparency-pipeline-path.pipeline-path-visible {
+  animation: pipeline-draw 1.4s ease-out forwards;
+}
+
+.transparency-loot-card.preview-step-visible {
+  animation: loot-pop 0.65s ease-out both;
+}
+
+.transparency-sticker-float {
+  animation: scout-float 5s ease-in-out infinite;
+}
+
+.transparency-limitations-panel {
+  animation: step-in 0.8s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .preview-scene-float,
   .preview-scene-orbit,
@@ -288,7 +326,15 @@
   .preview-scout-thruster,
   .preview-scout-breathe,
   .preview-hero-title,
-  .preview-step-visible {
+  .preview-step-visible,
+  .transparency-pipeline-path,
+  .transparency-loot-card,
+  .transparency-sticker-float,
+  .transparency-limitations-panel {
     animation: none !important;
+  }
+
+  .transparency-pipeline-path {
+    stroke-dashoffset: 0;
   }
 }
