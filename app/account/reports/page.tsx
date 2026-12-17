@@ -6,6 +6,7 @@ import { CustomerAppLayout } from "@/src/components/brand/customer-app-layout";
 import { AppButtonLink } from "@/src/components/brand/app-button";
 import { getSessionUser } from "@/src/lib/auth/session";
 import { customer } from "@/src/lib/brand/customer-theme";
+import { pageTitle } from "@/src/lib/brand/product";
 import { getReportAccessToken } from "@/src/lib/reports/store-token";
 import {
   formatReportExpiry,
@@ -18,7 +19,7 @@ import type { ReportStatus } from "@/src/lib/reports/status";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Your reports · AI Visibility Auditor",
+  title: pageTitle("Your reports"),
   robots: { index: false, follow: false },
 };
 

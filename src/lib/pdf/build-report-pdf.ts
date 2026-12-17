@@ -9,6 +9,7 @@ import type {
   ReportRecommendation,
 } from "@/src/lib/analysis/score-report";
 import { loadScoreBandPng } from "@/src/lib/brand/load-score-image";
+import { PRODUCT_PDF_TITLE } from "@/src/lib/brand/product";
 
 export type ReportPdfInput = {
   businessName: string;
@@ -140,7 +141,7 @@ export async function buildReportPdf(input: ReportPdfInput): Promise<Uint8Array>
   );
   y -= scoreImageSize + 20;
 
-  drawLine("AI Search Visibility Report", { bold: true, size: 16, color: INK });
+  drawLine(PRODUCT_PDF_TITLE, { bold: true, size: 16, color: INK });
   y -= 4;
   drawLine(input.businessName, { bold: true, size: 13 });
   drawLine(`${input.industry} · ${input.location} · ${input.websiteUrl}`, {

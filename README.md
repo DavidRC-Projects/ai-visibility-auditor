@@ -1,4 +1,6 @@
-# AI Visibility Auditor
+# Glassline
+
+GEO visibility reports for local and service businesses (repo: `ai-visibility-auditor`).
 
 Next.js app for **free scan → paid AI visibility reports**: crawl, OpenAI + Gemini API tests, opportunity analysis, and PDF.
 

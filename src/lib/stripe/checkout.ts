@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getStripe, REPORT_CURRENCY, REPORT_PRICE_PENCE } from "./client";
+import { PRODUCT_REPORT_LABEL } from "@/src/lib/brand/product";
 import { getRequiredEnv } from "@/src/lib/supabase/env";
 
 export async function createReportCheckoutSession(options: {
@@ -22,7 +23,7 @@ export async function createReportCheckoutSession(options: {
             currency: REPORT_CURRENCY,
             unit_amount: REPORT_PRICE_PENCE,
             product_data: {
-              name: "AI Visibility Report",
+              name: PRODUCT_REPORT_LABEL,
               description:
                 "Missed customer opportunities across ChatGPT (OpenAI) and Gemini with a personalised fix plan",
             },

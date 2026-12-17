@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./marketing-animations.css";
+import { PRODUCT_NAME, PRODUCT_TAGLINE } from "@/src/lib/brand/product";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,9 +21,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AI Visibility Auditor",
-  description:
-    "Controlled AI search visibility reports for local and service businesses",
+  title: PRODUCT_NAME,
+  description: PRODUCT_TAGLINE,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -26,7 +26,7 @@ async function main() {
   const { error } = await resend.emails.send({
     from: getRequiredEnv("RESEND_FROM_EMAIL"),
     to,
-    subject: "AI Visibility Auditor — Resend test",
+    subject: "Glassline — Resend test",
     text: "If you received this, Resend is configured correctly.",
   });
 
