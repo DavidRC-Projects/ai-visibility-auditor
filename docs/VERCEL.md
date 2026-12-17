@@ -85,6 +85,7 @@ Local dev still uses `npm run stripe:listen` (same event list as Dashboard).
 curl https://<your-vercel-domain>/api/health
 # or
 npm run smoke:prod -- https://<your-vercel-domain>
+# Before live research or Stripe: add --strict (fails on /api/health readiness blockers)
 ```
 
 Submit intake on production URL → pay (test mode) or dev skip (`PAYMENTS_PROVIDER=none`) → confirm report reaches **Complete**.

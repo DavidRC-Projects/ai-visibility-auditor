@@ -129,6 +129,7 @@ Goal: make **Glassline** discoverable in Google Search and legible to AI crawler
 
 1. ~~Wire **free scan → paid** (`reports.free_scan_id`, prefill + Stripe metadata).~~ **done**
 2. ~~**Cron** to delete expired `free_scans` past `expires_at`.~~ **done**
-3. **`RESEARCH_MODE=live`** on production with cost guardrails.
-4. **Stripe** production keys + webhook on production URL.
-5. Custom domain + update `NEXT_PUBLIC_APP_URL` and Stripe webhook again.
+3. ~~**Readiness checks** in `/api/health` + `npm run smoke:prod -- <url> --strict`~~ **done** (set env in Vercel, then redeploy)
+4. **`RESEARCH_MODE=live`** + `OPENAI_API_KEY` + `GEMINI_API_KEY` on Vercel → redeploy → `--strict` smoke
+5. **Stripe:** `PAYMENTS_PROVIDER=stripe`, keys + webhook → redeploy → `--strict` smoke
+6. Custom domain + update `NEXT_PUBLIC_APP_URL` and Stripe webhook again.

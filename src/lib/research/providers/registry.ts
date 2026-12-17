@@ -4,30 +4,24 @@ import { createGeminiProvider } from "./gemini";
 import { createOpenAiProvider } from "./openai";
 import { createStubProvider } from "./stub";
 import {
+  getResearchExecutionMode,
+  type ResearchExecutionMode,
+} from "@/src/lib/research/research-mode";
+
+export { getResearchExecutionMode };
+import {
   PROVIDER_NAMES,
   type ProviderName,
   type ResearchProvider,
 } from "./types";
 
-export type ResearchExecutionMode = "stub" | "live";
+export type { ResearchExecutionMode };
 
 export type RegisteredProvider = {
   name: ProviderName;
   provider: ResearchProvider;
   live: boolean;
 };
-
-export function getResearchExecutionMode(): ResearchExecutionMode {
-  const explicit = process.env.RESEARCH_MODE?.trim().toLowerCase();
-  if (explicit === "stub" || explicit === "live") {
-    return explicit;
-  }
-
-  const anyConfigured = PROVIDER_NAMES.some((name) =>
-    createLiveProvider(name).isConfigured(),
-  );
-  return anyConfigured ? "live" : "stub";
-}
 
 function createLiveProvider(name: ProviderName): ResearchProvider {
   switch (name) {
