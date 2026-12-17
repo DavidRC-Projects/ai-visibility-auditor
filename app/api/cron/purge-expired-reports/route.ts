@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { purgeExpiredFreeScans } from "@/src/lib/free-scan/purge-expired";
 import { purgeExpiredReports } from "@/src/lib/reports/purge-expired";
 
 export async function GET(request: Request) {
@@ -13,6 +14,14 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const deleted = await purgeExpiredReports();
-  return NextResponse.json({ ok: true, deleted });
+  const [deletedReports, deletedFreeScans] = await Promise.all([
+    purgeExpiredReports(),
+    purgeExpiredFreeScans(),
+  ]);
+  return NextResponse.json({
+    ok: true,
+    deletedReports,
+    deletedFreeScans,
+    deleted: deletedReports + deletedFreeScans,
+  });
 }

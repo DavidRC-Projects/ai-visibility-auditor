@@ -16,7 +16,7 @@ Customers run a **free scan** (email + business details, no account), then optio
 ### Not wired yet (product backlog)
 
 - ~~`reports.free_scan_id` on checkout (upgrade path from free scan → paid)~~ **done**
-- Scheduled purge for expired `free_scans` rows (7-day `expires_at`; column exists in `0008`)
+- ~~Scheduled purge for expired `free_scans` rows (7-day `expires_at`)~~ **done** (same daily cron as reports)
 - Standalone legal routes (Terms, etc.) — privacy/methodology live on homepage anchors only
 - Optional services teased in UI (improvement plan, monitoring) — not built
 
@@ -128,7 +128,7 @@ Goal: make **Glassline** discoverable in Google Search and legible to AI crawler
 ## Suggested next engineering steps (after SEO deploy)
 
 1. ~~Wire **free scan → paid** (`reports.free_scan_id`, prefill + Stripe metadata).~~ **done**
-2. **Cron** to delete or anonymize expired `free_scans` past `expires_at`.
+2. ~~**Cron** to delete expired `free_scans` past `expires_at`.~~ **done**
 3. **`RESEARCH_MODE=live`** on production with cost guardrails.
 4. **Stripe** production keys + webhook on production URL.
 5. Custom domain + update `NEXT_PUBLIC_APP_URL` and Stripe webhook again.
