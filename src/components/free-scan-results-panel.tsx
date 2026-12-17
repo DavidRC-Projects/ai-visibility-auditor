@@ -12,14 +12,22 @@ const READINESS_LABELS = {
 } as const;
 
 export function FreeScanResultsPanel({
+  freeScanId,
   businessName,
   websiteUrl,
+  industry,
+  location,
+  serviceFocus,
   status,
   results,
   errorMessage,
 }: {
+  freeScanId: string;
   businessName: string;
   websiteUrl: string;
+  industry: string;
+  location: string;
+  serviceFocus: string | null;
   status: string;
   results: FreeScanResults | null;
   errorMessage: string | null;
@@ -54,8 +62,12 @@ export function FreeScanResultsPanel({
 
   const upgradeHref = `/?${new URLSearchParams({
     upgrade: "1",
+    freeScanId,
     businessName,
     website: websiteUrl,
+    industry,
+    location,
+    ...(serviceFocus ? { serviceFocus } : {}),
   }).toString()}#intake`;
 
   return (

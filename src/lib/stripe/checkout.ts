@@ -8,6 +8,7 @@ export async function createReportCheckoutSession(options: {
   reportId: string;
   customerEmail: string;
   accessToken: string;
+  freeScanId?: string;
 }): Promise<{ sessionId: string; url: string }> {
   const stripe = getStripe();
   const appUrl = getRequiredEnv("NEXT_PUBLIC_APP_URL").replace(/\/$/, "");
@@ -32,6 +33,7 @@ export async function createReportCheckoutSession(options: {
       ],
       metadata: {
         report_id: options.reportId,
+        ...(options.freeScanId ? { free_scan_id: options.freeScanId } : {}),
       },
       success_url: `${appUrl}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/?cancelled=1`,

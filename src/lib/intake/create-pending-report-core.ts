@@ -18,6 +18,7 @@ export type CreatePendingReportInput = {
   customerEmail: string;
   serviceFocus?: string;
   userId: string;
+  freeScanId?: string;
 };
 
 export type CreatedPendingReport = {
@@ -66,6 +67,7 @@ export async function createPendingReportCore(
       status: "pending_payment",
       access_token_hash: accessTokenHash,
       expires_at: expiresAt,
+      free_scan_id: input.freeScanId ?? null,
       ...(linkStripeSessionOnReport
         ? { stripe_checkout_session_id: paymentSessionId }
         : {}),

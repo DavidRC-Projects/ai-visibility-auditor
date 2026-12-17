@@ -26,6 +26,7 @@ export async function startCheckoutAction(
     serviceFocus: String(formData.get("serviceFocus") ?? "") || undefined,
     confirmDomainRedirect: formData.get("confirmDomainRedirect") === "on",
     confirmedFinalUrl: String(formData.get("confirmedFinalUrl") ?? "") || undefined,
+    freeScanId: String(formData.get("freeScanId") ?? "") || undefined,
   };
 
   const result = await startCheckout(input);

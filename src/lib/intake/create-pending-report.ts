@@ -77,6 +77,7 @@ export async function createPendingReportWithCheckout(
       status: "pending_payment",
       access_token_hash: accessTokenHash,
       expires_at: expiresAt,
+      free_scan_id: input.freeScanId ?? null,
     })
     .select("id")
     .single();
@@ -89,6 +90,7 @@ export async function createPendingReportWithCheckout(
     reportId: report.id,
     customerEmail,
     accessToken,
+    freeScanId: input.freeScanId,
   });
 
   const { error: paymentError } = await admin.from("payments").insert({

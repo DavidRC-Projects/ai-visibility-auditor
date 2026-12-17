@@ -10,6 +10,7 @@ import {
 } from "./create-pending-report";
 import { reuseOpenPendingCheckout } from "./reuse-checkout";
 import { getSessionUser } from "@/src/lib/auth/session";
+import { resolveFreeScanForCheckout } from "@/src/lib/free-scan/validate-free-scan-link";
 
 export type StartCheckoutResult =
   | { ok: true; statusToken: string; checkoutUrl?: string }
@@ -85,6 +86,23 @@ export async function startCheckout(
 
   const websiteHost = normalizeWebsiteHost(probe.finalUrl.hostname);
 
+  let linkedFreeScanId: string | undefined;
+  if (data.freeScanId) {
+    const link = await resolveFreeScanForCheckout({
+      freeScanId: data.freeScanId,
+      customerEmail: data.email,
+      websiteUrl,
+    });
+    if (!link.ok) {
+      return {
+        ok: false,
+        message: link.message,
+        fieldErrors: { website: [link.message] },
+      };
+    }
+    linkedFreeScanId = link.freeScanId;
+  }
+
   const reused = await reuseOpenPendingCheckout({
     customerEmail: data.email,
     websiteHost,
@@ -106,6 +124,7 @@ export async function startCheckout(
     customerEmail: data.email,
     serviceFocus: data.serviceFocus,
     userId: sessionUser.id,
+    freeScanId: linkedFreeScanId,
   };
 
   try {

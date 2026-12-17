@@ -11,13 +11,9 @@ import {
 } from "@/app/actions/start-checkout";
 import { AppButton } from "@/src/components/brand/app-button";
 import { brand } from "@/src/lib/brand/styles";
+import type { IntakePrefill } from "@/src/lib/intake/prefill";
 
 const initialState: StartCheckoutActionState = { ok: true };
-
-type IntakePrefill = {
-  businessName?: string;
-  website?: string;
-};
 
 type Props = {
   variant?: "default" | "preview";
@@ -51,6 +47,9 @@ export function IntakeForm({ variant = "default", accountEmail, prefill }: Props
       action={formAction}
       className={isPreview ? "mt-6 flex w-full flex-col gap-4" : "flex w-full flex-col gap-5"}
     >
+      {prefill?.freeScanId ? (
+        <input type="hidden" name="freeScanId" value={prefill.freeScanId} />
+      ) : null}
       {!accountEmail && (
         <p className="rounded-xl border border-[#ddd6fe] bg-[#f5f3ff] px-4 py-3 text-sm text-[#1e1b4b]">
           <Link href="/signup?next=%2F%23intake" className="font-semibold text-[#6d28d9] underline">
@@ -90,6 +89,7 @@ export function IntakeForm({ variant = "default", accountEmail, prefill }: Props
         label="Industry"
         name="industry"
         placeholder={isPreview ? "e.g. Plumbing" : "Plumbing"}
+        defaultValue={prefill?.industry}
         required
         errors={state.fieldErrors?.industry}
       />
@@ -99,6 +99,7 @@ export function IntakeForm({ variant = "default", accountEmail, prefill }: Props
         label="Location"
         name="location"
         placeholder={isPreview ? "e.g. London, UK" : "London"}
+        defaultValue={prefill?.location}
         required
         errors={state.fieldErrors?.location}
       />
@@ -120,6 +121,7 @@ export function IntakeForm({ variant = "default", accountEmail, prefill }: Props
         label="Service focus (optional)"
         name="serviceFocus"
         placeholder="Emergency plumbers, boiler repairs…"
+        defaultValue={prefill?.serviceFocus}
         errors={state.fieldErrors?.serviceFocus}
       />
 

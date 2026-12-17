@@ -9,6 +9,10 @@ export const intakeFormSchema = z.object({
   serviceFocus: z.string().trim().max(500).optional(),
   confirmDomainRedirect: z.boolean().optional(),
   confirmedFinalUrl: z.string().url().optional(),
+  freeScanId: z.preprocess(
+    (val) => (typeof val === "string" && val.trim() === "" ? undefined : val),
+    z.string().uuid("Invalid free scan reference").optional(),
+  ),
 });
 
 export type IntakeFormInput = z.infer<typeof intakeFormSchema>;

@@ -52,8 +52,12 @@ export default async function FreeScanPage({ params }: PageProps) {
       <div className="mt-6 space-y-4">
         <ReportMeasurementDisclaimer />
         <FreeScanResultsPanel
+          freeScanId={row.id}
           businessName={row.business_name}
           websiteUrl={row.website_url}
+          industry={row.industry}
+          location={row.location}
+          serviceFocus={row.service_focus}
           status={row.status}
           results={results}
           errorMessage={row.error_message}
